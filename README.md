@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEXORA storefront
 
-## Getting Started
+Premium consumer electronics storefront. Phase 1 is a static, frontend-only build. Phase 2 adds a backend, authentication, inventory, orders and an admin dashboard without rebuilding the UI.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Framer Motion · React Three Fiber · Lucide
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The design system reference lives at `/design-system` (not indexed).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Folder structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                  Routes only. Pages compose components and call services.
+    design-system/      Internal reference page for tokens and components.
+  components/
+    ui/                 Primitives: Button, IconButton, Badge, Heading, Text, Icon, Price
+    layout/             Container, Section (tones), SectionHeader
+    motion/             MotionProvider, Reveal, Stagger, TextReveal (GSAP SplitText)
+    three/              SceneStage (lazy, in-view, reduced-motion aware) and scenes
+    brand/              Logo
+  config/               site.ts (brand, locale, currency), breakpoints.ts
+  data/mock/            All demo content: products, categories, navigation
+  services/             Data access the UI calls. The only place that knows where data comes from.
+  types/                Domain interfaces: Product, Category, Navigation, Money, ...
+  lib/
+    animation/          Motion tokens, Framer variants, the single GSAP entry point
+    utils/              cn(), money formatting
+    fonts.ts            Sora (display) and Instrument Sans (text)
+  hooks/                useMediaQuery, useBreakpoint
+  styles/               tokens.css, theme.css, base.css, utilities.css
+```
 
-## Learn More
+## Rules of the road
 
-To learn more about Next.js, take a look at the following resources:
+- **UI never imports from `src/data`.** Pages call `src/services/*`, which return typed, async results.
+- **Components read semantic tokens only** (`bg-surface`, `text-fg`, `text-fg-muted`, `bg-accent`). Wrapping content in `<Section tone="dark">` re-themes everything inside.
+- **Icons in data are keys**, not components (`icon: "audio"`). `components/ui/icon.tsx` maps keys to Lucide icons, and the build fails if a key is missing.
+- **Money is stored in minor units** (`{ amount: 34900, currency: "USD" }`) and formatted with `formatMoney`.
+- **Import GSAP from `@/lib/animation/gsap`**, never from `gsap` directly, so plugins register once.
+- **3D goes through `SceneStage`**, which lazy-loads three.js only when the stage nears the viewport.
+- **Spend motion in one place per page.** `TextReveal` is for the single headline moment. `Reveal` and `Stagger` are for content that benefits from sequence.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design tokens
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Token family | Where | Notes |
+| --- | --- | --- |
+| Raw palette | `styles/tokens.css` (`--nx-*`) | Porcelain, steel, graphite, carbon, ion (blue), flux (violet) |
+| Semantic colors | `styles/tokens.css` per `[data-tone]` | light, muted, dark |
+| Type, radii, shadows, spacing, breakpoints, containers | `styles/theme.css` | Exposed as Tailwind utilities |
+| Motion | `lib/animation/tokens.ts` and `--ease-*` in theme.css | Shared by GSAP, Framer and CSS |
 
-## Deploy on Vercel
+The blue-to-violet spectrum is the brand signature. Use it only for the `edge-light` rim on dark media and for limited-edition badges.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Phase 2 path
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Implement `CatalogRepository` (`src/services/catalog/catalog.repository.ts`) against the API or database.
+2. Point `repository` in `src/services/catalog/index.ts` at the new implementation.
+3. Call `revalidateTag("products")` from admin mutations. Cache tags are already applied.
+4. Add `services/cart`, `services/auth` and `services/orders` beside the catalog service with the same pattern.
+
+Types in `src/types` are the contract between frontend and backend. Change them first, and let TypeScript show every affected component.

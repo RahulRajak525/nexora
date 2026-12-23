@@ -1,0 +1,117 @@
+/*
+ * NEXORA design tokens
+ * ---------------------------------------------------------------
+ * Layer 1: raw palette (never used directly by components).
+ * Layer 2: semantic tokens, redefined per section tone.
+ *
+ * Components only read semantic tokens (bg-surface, text-fg, ...),
+ * so placing them inside a [data-tone] container re-themes them.
+ */
+
+:root {
+  /* Porcelain: cool off-white surfaces */
+  --nx-porcelain-0: #ffffff;
+  --nx-porcelain-50: #fafafb;
+  --nx-porcelain-100: #f3f4f6;
+  --nx-porcelain-200: #e8eaee;
+  --nx-porcelain-300: #d3d7df;
+
+  /* Steel: neutral mids for secondary text and lines */
+  --nx-steel-400: #a2a8b5;
+  --nx-steel-500: #646b7a;
+  --nx-steel-600: #4d5361;
+
+  /* Graphite / carbon: charcoal family for dark tones and ink */
+  --nx-graphite-700: #2c3039;
+  --nx-graphite-800: #1d2027;
+  --nx-carbon-900: #15171c;
+  --nx-carbon-950: #0e1014;
+
+  /* Ion: electric blue, the primary action color */
+  --nx-ion-200: #c4cdff;
+  --nx-ion-300: #8fa2ff;
+  --nx-ion-400: #5f78ff;
+  --nx-ion-500: #3b55ff;
+  --nx-ion-600: #2a3fe0;
+
+  /* Flux: violet, the secondary signal color */
+  --nx-flux-300: #c3a8ff;
+  --nx-flux-400: #a07bff;
+  --nx-flux-500: #7c4dff;
+  --nx-flux-600: #6334e6;
+
+  /* Status */
+  --nx-mint-500: #17a36b;
+  --nx-amber-500: #d98b1f;
+  --nx-red-500: #e5484d;
+  /* Deeper status shades keep text at 4.5:1 or better on porcelain */
+  --nx-mint-600: #0b7a4f;
+  --nx-amber-600: #9a5b00;
+  --nx-red-600: #c62a2f;
+
+  /* Signature spectrum: reserved for edge-light and limited badges */
+  --nx-spectrum: linear-gradient(
+    120deg,
+    var(--nx-ion-500) 0%,
+    var(--nx-flux-500) 55%,
+    var(--nx-flux-300) 100%
+  );
+}
+
+/* ---------------------------------------------------------------
+ * Section tones
+ * Light is the default on :root so un-toned content still renders.
+ * ------------------------------------------------------------- */
+
+:root,
+[data-tone="light"] {
+  --surface: var(--nx-porcelain-100);
+  --surface-raised: var(--nx-porcelain-0);
+  --surface-sunken: var(--nx-porcelain-200);
+  --fg: var(--nx-carbon-900);
+  --fg-muted: var(--nx-steel-600);
+  --fg-subtle: var(--nx-steel-500);
+  --border: rgb(21 23 28 / 0.09);
+  --border-strong: rgb(21 23 28 / 0.18);
+  --accent: var(--nx-ion-500);
+  --accent-hover: var(--nx-ion-600);
+  --accent-fg: var(--nx-porcelain-0);
+  --accent-text: var(--nx-ion-500);
+  --accent-soft: rgb(59 85 255 / 0.09);
+  --signal: var(--nx-flux-500);
+  --ring: var(--nx-ion-500);
+  --success: var(--nx-mint-600);
+  --warning: var(--nx-amber-600);
+  --danger: var(--nx-red-600);
+  --shadow-ink: 21 23 28;
+  color-scheme: light;
+}
+
+[data-tone="muted"] {
+  --surface: var(--nx-porcelain-200);
+  --surface-raised: var(--nx-porcelain-50);
+  --surface-sunken: var(--nx-porcelain-300);
+}
+
+[data-tone="dark"] {
+  --surface: var(--nx-carbon-900);
+  --surface-raised: var(--nx-graphite-800);
+  --surface-sunken: var(--nx-carbon-950);
+  --fg: var(--nx-porcelain-100);
+  --fg-muted: var(--nx-steel-400);
+  --fg-subtle: #8a91a0;
+  --border: rgb(243 244 246 / 0.08);
+  --border-strong: rgb(243 244 246 / 0.18);
+  --accent: var(--nx-ion-500);
+  --accent-hover: var(--nx-ion-400);
+  --accent-fg: var(--nx-porcelain-0);
+  --accent-text: var(--nx-ion-300);
+  --accent-soft: rgb(95 120 255 / 0.14);
+  --signal: var(--nx-flux-400);
+  --ring: var(--nx-ion-300);
+  --success: #3ccf91;
+  --warning: #f0b453;
+  --danger: #ff6b6f;
+  --shadow-ink: 0 0 0;
+  color-scheme: dark;
+}

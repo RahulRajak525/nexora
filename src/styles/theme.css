@@ -1,0 +1,173 @@
+/*
+ * Tailwind v4 theme mapping.
+ * `inline` makes utilities reference the semantic CSS variables,
+ * so classes like bg-surface follow the nearest [data-tone].
+ */
+
+@theme inline {
+  /* Semantic colors (tone-aware) */
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Raw palette (for illustrations and one-off brand moments) */
+  --color-porcelain-0: var(--nx-porcelain-0);
+  --color-porcelain-50: var(--nx-porcelain-50);
+  --color-porcelain-100: var(--nx-porcelain-100);
+  --color-porcelain-200: var(--nx-porcelain-200);
+  --color-porcelain-300: var(--nx-porcelain-300);
+  --color-steel-400: var(--nx-steel-400);
+  --color-steel-500: var(--nx-steel-500);
+  --color-steel-600: var(--nx-steel-600);
+  --color-graphite-700: var(--nx-graphite-700);
+  --color-graphite-800: var(--nx-graphite-800);
+  --color-carbon-900: var(--nx-carbon-900);
+  --color-carbon-950: var(--nx-carbon-950);
+  --color-ion-200: var(--nx-ion-200);
+  --color-ion-300: var(--nx-ion-300);
+  --color-ion-400: var(--nx-ion-400);
+  --color-ion-500: var(--nx-ion-500);
+  --color-ion-600: var(--nx-ion-600);
+  --color-flux-300: var(--nx-flux-300);
+  --color-flux-400: var(--nx-flux-400);
+  --color-flux-500: var(--nx-flux-500);
+  --color-flux-600: var(--nx-flux-600);
+
+  /* Typography: families come from next/font CSS variables */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows: ink-tinted, layered. --shadow-ink switches per tone. */
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-ink) / 0.06);
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-ink) / 0.06),
+    0 4px 12px -6px rgb(var(--shadow-ink) / 0.12);
+  --shadow-md: 0 1px 2px rgb(var(--shadow-ink) / 0.05),
+    0 12px 32px -14px rgb(var(--shadow-ink) / 0.22);
+  --shadow-lg: 0 2px 4px rgb(var(--shadow-ink) / 0.05),
+    0 24px 60px -24px rgb(var(--shadow-ink) / 0.32);
+  --shadow-xl: 0 4px 8px rgb(var(--shadow-ink) / 0.06),
+    0 40px 100px -40px rgb(var(--shadow-ink) / 0.45);
+  --shadow-glow: 0 0 0 1px rgb(124 77 255 / 0.28),
+    0 14px 40px -14px rgb(59 85 255 / 0.6);
+}
+
+@theme {
+  /* Breakpoints (mobile-first, min-width) */
+  --breakpoint-xs: 30rem; /* 480px  large phones */
+  --breakpoint-sm: 40rem; /* 640px  phablets */
+  --breakpoint-md: 48rem; /* 768px  tablets portrait */
+  --breakpoint-lg: 64rem; /* 1024px tablets landscape, small laptops */
+  --breakpoint-xl: 80rem; /* 1280px laptops */
+  --breakpoint-2xl: 90rem; /* 1440px desktops */
+  --breakpoint-3xl: 120rem; /* 1920px large displays */
+
+  /* Container widths (max-w-narrow, max-w-site, ...) */
+  --container-prose: 40rem; /* 640px  long-form copy */
+  --container-narrow: 52rem; /* 832px  focused content */
+  --container-site: 80rem; /* 1280px default page width */
+  --container-wide: 96rem; /* 1536px immersive layouts */
+
+  /* Layout spacing (px-gutter, py-section-md, gap-gutter, ...) */
+  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 4vw, 5rem);
+  --spacing-section-md: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --spacing-section-lg: clamp(6rem, 4rem + 8vw, 11rem);
+  --spacing-stack-sm: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  --spacing-stack-md: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  --spacing-stack-lg: clamp(2.5rem, 1.8rem + 2.8vw, 4rem);
+
+  /* Radii: scale tracks hierarchy, not one radius for everything */
+  --radius-xs: 0.375rem; /* 6px   tags, kbd */
+  --radius-sm: 0.625rem; /* 10px  inputs, small controls */
+  --radius-md: 0.875rem; /* 14px  menus, popovers */
+  --radius-lg: 1.25rem; /* 20px  product cards */
+  --radius-xl: 1.75rem; /* 28px  feature panels */
+  --radius-2xl: 2.5rem; /* 40px  hero media, showcase stages */
+
+  /* Fluid type scale. Display sizes use Sora, the rest Instrument Sans. */
+  --text-display-2xl: clamp(3.25rem, 1.6rem + 7vw, 7.5rem);
+  --text-display-2xl--line-height: 0.95;
+  --text-display-2xl--letter-spacing: -0.045em;
+  --text-display-xl: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-lg: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -0.035em;
+  --text-display-md: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.03em;
+  --text-title-lg: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-title-lg--line-height: 1.2;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-md: 1.25rem;
+  --text-title-md--line-height: 1.3;
+  --text-title-md--letter-spacing: -0.015em;
+  --text-title-sm: 1.0625rem;
+  --text-title-sm--line-height: 1.4;
+  --text-title-sm--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.005em;
+
+  /* Motion. Mirrors src/lib/animation/tokens.ts */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
+
+  --animate-fade-in: fade-in var(--duration-slow) var(--ease-out-expo) both;
+  --animate-pulse-signal: pulse-signal 2.4s var(--ease-in-out-quart) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-signal {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.82);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
