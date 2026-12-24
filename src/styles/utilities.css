@@ -73,3 +73,52 @@
     margin-block: -0.06em -0.16em;
   }
 }
+
+/* Ripple spawned by lib/utils/ripple.ts on pointer press. */
+@layer components {
+  .nx-ripple {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    background: currentColor;
+    pointer-events: none;
+    animation: var(--animate-ripple);
+  }
+}
+
+/* Light sweep across a filled surface on hover. Used by the pill CTA. */
+@utility sheen {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+    transition: transform 900ms var(--ease-out-expo);
+  }
+}
+
+/* Underline that draws in from the left and retracts to the right. */
+@utility underline-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--duration-slow) var(--ease-out-expo);
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+  }
+}

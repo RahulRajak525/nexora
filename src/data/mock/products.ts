@@ -24,7 +24,7 @@ export const products: Product[] = [
     tagline: "Adaptive noise cancelling over-ear headphones.",
     description:
       "Aura Pro adjusts its noise cancelling forty times a second to match your surroundings. Memory-foam cushions and a 290 g frame keep long listening sessions comfortable.",
-    brand: "NEXORA",
+    brandId: "brand_aurelle",
     categoryId: "cat_audio",
     price: usd(34900),
     compareAtPrice: usd(39900),
@@ -74,7 +74,7 @@ export const products: Product[] = [
     tagline: "A 6.3-inch flagship with seven years of updates.",
     description:
       "Pulse 7 pairs a 120 Hz LTPO display with a triple camera that handles low light without a tripod. Seven years of security and feature updates come standard.",
-    brand: "NEXORA",
+    brandId: "brand_nexora",
     categoryId: "cat_phones",
     price: usd(89900),
     images: [placeholder("Pulse 7 smartphone, front and back")],
@@ -121,7 +121,7 @@ export const products: Product[] = [
     tagline: "A fanless 14-inch laptop that lasts a full working day.",
     description:
       "Vector 14 runs silent under everyday load and weighs 1.2 kg. The 14-inch 3K display covers the full DCI-P3 range for photo and design work.",
-    brand: "NEXORA",
+    brandId: "brand_nexora",
     categoryId: "cat_laptops",
     price: usd(129900),
     images: [placeholder("Vector 14 laptop, open at an angle")],
@@ -173,7 +173,7 @@ export const products: Product[] = [
     tagline: "A titanium smartwatch with a ten-day battery.",
     description:
       "Orbit Watch tracks heart rate, sleep and blood oxygen on a sapphire display. A full charge lasts ten days of normal use.",
-    brand: "NEXORA",
+    brandId: "brand_kairo",
     categoryId: "cat_wearables",
     price: usd(39900),
     images: [placeholder("Orbit Watch in titanium on a fabric band")],
@@ -201,7 +201,7 @@ export const products: Product[] = [
     tagline: "Room-filling 360° sound with a built-in home hub.",
     description:
       "Halo calibrates its sound to the room it sits in and controls Matter-compatible lights, locks and sensors without a separate hub.",
-    brand: "NEXORA",
+    brandId: "brand_nexora",
     categoryId: "cat_smart_home",
     price: usd(24900),
     images: [placeholder("Halo smart speaker on a shelf")],
@@ -228,7 +228,7 @@ export const products: Product[] = [
     tagline: "Compact earbuds with spatial audio and IP57 sealing.",
     description:
       "Drift Buds weigh 4.6 g each and stay put during runs. Spatial audio follows your head movement for films and games.",
-    brand: "NEXORA",
+    brandId: "brand_aurelle",
     categoryId: "cat_audio",
     price: usd(14900),
     compareAtPrice: usd(17900),
@@ -256,7 +256,7 @@ export const products: Product[] = [
     tagline: "A 27-inch 5K display with true-to-print color.",
     description:
       "Prism 27 ships factory-calibrated to ΔE under 1 and charges your laptop over a single Thunderbolt cable.",
-    brand: "NEXORA",
+    brandId: "brand_lumetric",
     categoryId: "cat_gaming",
     price: usd(119900),
     images: [placeholder("Prism 27 monitor on its aluminum stand")],
@@ -283,7 +283,7 @@ export const products: Product[] = [
     tagline: "A pocketable full-frame camera for stills and 6K video.",
     description:
       "Lumen C1 fits a full-frame sensor into a 480 g body. In-body stabilization holds handheld shots steady down to half a second.",
-    brand: "NEXORA",
+    brandId: "brand_lumetric",
     categoryId: "cat_cameras",
     price: usd(179900),
     images: [placeholder("Lumen C1 camera with a 35 mm lens")],

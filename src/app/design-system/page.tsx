@@ -1,4 +1,4 @@
-import { ArrowUpRight, Heart, Search, ShoppingBag } from "lucide-react";
+import { Heart, Search, ShoppingBag } from "lucide-react";
 import type { Metadata } from "next";
 import { Logo } from "@/components/brand/logo";
 import { Container, Section, SectionHeader, type SectionTone } from "@/components/layout";
@@ -17,9 +17,11 @@ import {
   type HeadingSize,
 } from "@/components/ui";
 import { breakpoints } from "@/config/breakpoints";
+import { AddToCartButton } from "@/features/cart/add-to-cart-button";
+import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import { cn } from "@/lib/utils";
-import { getCategories, getFeaturedProducts } from "@/services/catalog";
-import type { ProductBadge, StockStatus } from "@/types";
+import { getCategories, getFeaturedProducts, toSummary } from "@/services/catalog";
+import type { ProductBadge, ProductSummary, StockStatus } from "@/types";
 import { SpecBlock } from "./_components/spec-block";
 import { Swatch, type SwatchProps } from "./_components/swatch";
 
@@ -89,47 +91,77 @@ const tones: { tone: SectionTone; use: string }[] = [
   { tone: "dark", use: "Launches, flagship stories, 3D moments." },
 ];
 
-function ComponentSet() {
+function ComponentSet({ product }: { product: ProductSummary }) {
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="accent" trailingIcon={<ArrowUpRight />}>
-          Shop Pulse 7
-        </Button>
-        <Button variant="primary" leadingIcon={<ShoppingBag />}>
-          Add to cart
-        </Button>
-        <Button variant="secondary">Compare</Button>
-        <Button variant="ghost">Learn more</Button>
-        <Button variant="link" href="#tokens">
-          View specs
-        </Button>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button size="sm">Small</Button>
-        <Button size="md">Medium</Button>
-        <Button size="lg">Large</Button>
-        <Button disabled>Disabled</Button>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <IconButton aria-label="Search" icon={<Search />} variant="ghost" />
-        <IconButton aria-label="Add to wishlist" icon={<Heart />} variant="outline" />
-        <IconButton aria-label="Open cart" icon={<ShoppingBag />} variant="solid" />
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {(Object.keys(productBadgeMap) as ProductBadge[]).map((key) => (
-          <Badge key={key} variant={productBadgeMap[key].variant}>
-            {productBadgeMap[key].label}
-          </Badge>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {(Object.keys(stockBadgeMap) as StockStatus[]).map((key) => (
-          <Badge key={key} variant={stockBadgeMap[key].variant} dot={key === "low_stock" ? "pulse" : true}>
-            {stockBadgeMap[key].label}
-          </Badge>
-        ))}
-      </div>
+      <SpecBlock title="Variants">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="primary" arrow>
+            Primary
+          </Button>
+          <Button variant="accent">Accent</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="text" href="#tokens" arrow>
+            Minimal text
+          </Button>
+        </div>
+      </SpecBlock>
+      <SpecBlock title="Pill CTA">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="cta" size="sm" href="/products">
+            Explore products
+          </Button>
+          <Button variant="cta" href="/products">
+            Explore products
+          </Button>
+          <Button variant="secondary" shape="pill" arrow="up-right" href="/about">
+            Outlined pill
+          </Button>
+        </div>
+      </SpecBlock>
+      <SpecBlock title="Sizes and states">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+          <Button loading>Saving</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+      </SpecBlock>
+      <SpecBlock title="Add to bag">
+        <div className="flex max-w-sm items-center gap-3">
+          <AddToCartButton product={product} fullWidth />
+          <WishlistButton product={product} variant="outline" />
+        </div>
+      </SpecBlock>
+      <SpecBlock title="Icon buttons">
+        <div className="flex flex-wrap items-center gap-2">
+          <IconButton aria-label="Search" icon={<Search />} variant="ghost" />
+          <IconButton aria-label="Saved" icon={<Heart />} variant="outline" pressed />
+          <IconButton aria-label="Bag, 3 items" icon={<ShoppingBag />} variant="soft" count={3} />
+          <IconButton aria-label="Open bag" icon={<ShoppingBag />} variant="solid" />
+          <IconButton aria-label="Disabled" icon={<Heart />} variant="outline" disabled />
+        </div>
+      </SpecBlock>
+      <SpecBlock title="Badges">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {(Object.keys(productBadgeMap) as ProductBadge[]).map((key) => (
+              <Badge key={key} variant={productBadgeMap[key].variant}>
+                {productBadgeMap[key].label}
+              </Badge>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {(Object.keys(stockBadgeMap) as StockStatus[]).map((key) => (
+              <Badge key={key} variant={stockBadgeMap[key].variant} dot={key === "low_stock" ? "pulse" : true}>
+                {stockBadgeMap[key].label}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      </SpecBlock>
     </div>
   );
 }
@@ -138,7 +170,7 @@ export default async function DesignSystemPage() {
   const [categories, featured] = await Promise.all([getCategories(), getFeaturedProducts(4)]);
 
   return (
-    <main>
+    <div>
       {/* Introduction */}
       <Section tone="dark" spacing="lg" className="overflow-hidden">
         <div className="grid items-center gap-stack-lg lg:grid-cols-[1.1fr_1fr]">
@@ -225,13 +257,13 @@ export default async function DesignSystemPage() {
         <Section as="div" tone="light" container={null} className="px-gutter">
           <div className="flex flex-col gap-stack-md">
             <SectionHeader title="Components on light" titleSize="title-lg" />
-            <ComponentSet />
+            <ComponentSet product={toSummary(featured[0])} />
           </div>
         </Section>
         <Section as="div" tone="dark" container={null} className="px-gutter">
           <div className="flex flex-col gap-stack-md">
             <SectionHeader title="Components on dark" titleSize="title-lg" />
-            <ComponentSet />
+            <ComponentSet product={toSummary(featured[0])} />
           </div>
         </Section>
       </section>
@@ -326,7 +358,7 @@ export default async function DesignSystemPage() {
             title="Catalog data"
             description="Rendered from the catalog service, which reads mock data today and an API in Phase 2. Cards enter with the Stagger utility."
             actions={
-              <Button variant="link" href="#layout">
+              <Button variant="text" href="#layout" arrow>
                 Layout tokens
               </Button>
             }
@@ -425,6 +457,6 @@ export default async function DesignSystemPage() {
           Internal reference page. Not indexed by search engines.
         </Text>
       </Container>
-    </main>
+    </div>
   );
 }

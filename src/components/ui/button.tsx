@@ -1,34 +1,75 @@
-import Link from "next/link";
-import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+"use client";
 
-export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "link";
+import { LoaderCircle } from "lucide-react";
+import Link from "next/link";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ComponentProps,
+  PointerEvent,
+  ReactNode,
+} from "react";
+import { cn } from "@/lib/utils";
+import { spawnRipple } from "@/lib/utils/ripple";
+import { AnimatedArrow } from "./animated-arrow";
+
+/**
+ * primary    Filled ink. The default strong action.
+ * accent     Filled ion blue. One per view, for the most important action.
+ * secondary  Outlined. Pairs with primary or accent.
+ * ghost      No container until hover. Toolbars and dense UI.
+ * text       Minimal text with a drawn underline. Inline and tertiary actions.
+ * cta        Rounded pill with sheen and an arrow chip. Marketing calls to action.
+ */
+export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "text" | "cta";
 export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonShape = "rounded" | "pill";
 
 const base =
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium select-none " +
-  "transition-[background-color,color,border-color,box-shadow,transform] duration-(--duration-base) ease-(--ease-out-quart) " +
-  "active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45";
+  "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-sans font-medium select-none " +
+  "transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-(--duration-base) ease-(--ease-out-quart) " +
+  "disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-45 " +
+  "data-loading:pointer-events-none data-loading:cursor-progress motion-reduce:transform-none";
+
+/** Lift on hover, settle on press. Reserved for filled buttons. */
+const lift =
+  "hover:-translate-y-px hover:shadow-md active:translate-y-0 active:scale-[0.98] active:shadow-xs";
 
 const variants: Record<ButtonVariant, string> = {
-  /* Ink on light tones, porcelain on dark tones. Follows data-tone. */
-  primary: "bg-fg text-surface hover:bg-fg/85",
-  /* The electric action. Reserve for the single most important CTA per view. */
-  accent: "bg-accent text-accent-fg hover:bg-accent-hover hover:shadow-glow",
-  secondary: "border border-border-strong text-fg hover:border-fg/40 hover:bg-fg/5",
-  ghost: "text-fg hover:bg-fg/[0.06]",
-  link: "h-auto! rounded-none px-0! text-accent-text underline decoration-1 underline-offset-[0.3em] decoration-current/30 hover:decoration-current active:scale-100",
+  primary: cn("bg-fg text-surface hover:bg-fg/90", lift),
+  accent: cn("bg-accent text-accent-fg hover:bg-accent-hover hover:shadow-glow", lift),
+  secondary:
+    "border border-border-strong text-fg hover:border-fg/45 hover:bg-fg/[0.04] active:scale-[0.98]",
+  ghost: "text-fg hover:bg-fg/[0.06] active:scale-[0.98]",
+  text: "h-auto! overflow-visible rounded-none! px-0! pb-0.5 text-fg underline-grow",
+  cta: cn("sheen bg-accent text-accent-fg hover:shadow-glow", lift),
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-small",
-  md: "h-11 px-5.5 text-body",
-  lg: "h-14 px-7 text-title-sm tracking-normal",
+  sm: "h-9 rounded-sm px-4 text-small",
+  md: "h-11 rounded-md px-5 text-[0.9375rem]",
+  lg: "h-13 rounded-md px-6.5 text-body",
 };
 
-interface ButtonStyleOptions {
+/** The CTA pill hugs its arrow chip, so its right padding is smaller. */
+const ctaSizes: Record<ButtonSize, string> = {
+  sm: "h-10 pl-4.5 pr-1.5 text-small",
+  md: "h-12 pl-5.5 pr-2 text-[0.9375rem]",
+  lg: "h-14 pl-7 pr-2 text-body",
+};
+
+const ctaChip: Record<ButtonSize, string> = {
+  sm: "size-7",
+  md: "size-8",
+  lg: "size-10",
+};
+
+const RIPPLE_VARIANTS: ButtonVariant[] = ["primary", "accent", "secondary", "ghost", "cta"];
+
+export interface ButtonStyleOptions {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  shape?: ButtonShape;
   fullWidth?: boolean;
   className?: string;
 }
@@ -37,84 +78,158 @@ interface ButtonStyleOptions {
 export function buttonStyles({
   variant = "primary",
   size = "md",
+  shape = "rounded",
   fullWidth,
   className,
 }: ButtonStyleOptions = {}) {
-  return cn(base, variants[variant], sizes[size], fullWidth && "w-full", className);
+  const isCta = variant === "cta";
+  return cn(
+    base,
+    variants[variant],
+    isCta ? ctaSizes[size] : sizes[size],
+    (isCta || shape === "pill") && "rounded-full",
+    fullWidth && "w-full",
+    className,
+  );
 }
 
-interface ButtonContentProps {
+interface ContentOptions {
   leadingIcon?: ReactNode;
   trailingIcon?: ReactNode;
-  children?: ReactNode;
+  /** Animated arrow after the label. Always shown for the cta variant. */
+  arrow?: boolean | "right" | "up-right";
+  /** Shows a spinner and blocks interaction. */
+  loading?: boolean;
+  /** Disable the press ripple. */
+  noRipple?: boolean;
 }
 
-type ButtonOwnProps = ButtonStyleOptions & ButtonContentProps;
+type OwnProps = ButtonStyleOptions & ContentOptions & { children?: ReactNode };
 
-export type ButtonProps =
-  | (ButtonOwnProps &
-      Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonOwnProps> & {
-        href?: undefined;
-      })
-  | (ButtonOwnProps &
-      Omit<ComponentProps<typeof Link>, keyof ButtonOwnProps | "href"> & {
-        href: string;
-      });
+type AsButton = OwnProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof OwnProps> & { href?: undefined };
+type AsLink = OwnProps &
+  Omit<ComponentProps<typeof Link>, keyof OwnProps | "href"> & { href: string };
+type AsAnchor = OwnProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof OwnProps | "href"> & { href: string };
 
-function Content({ leadingIcon, trailingIcon, children }: ButtonContentProps) {
+export type ButtonProps = AsButton | AsLink | AsAnchor;
+
+const isExternal = (href: string) => /^(https?:|mailto:|tel:)/.test(href);
+
+function Content({
+  variant,
+  size = "md",
+  leadingIcon,
+  trailingIcon,
+  arrow,
+  loading,
+  children,
+}: OwnProps) {
+  const arrowDirection = arrow === "up-right" ? "up-right" : "right";
+  const lead = loading ? <LoaderCircle className="animate-spin" /> : leadingIcon;
+
   return (
     <>
-      {leadingIcon && (
-        <span aria-hidden className="-ml-0.5 inline-flex size-[1.15em] items-center">
-          {leadingIcon}
+      {lead && (
+        <span aria-hidden className="-ml-0.5 inline-flex size-[1.15em] items-center [&_svg]:size-full">
+          {lead}
         </span>
       )}
-      {children}
+      <span className={cn(variant === "cta" && "mr-1")}>{children}</span>
       {trailingIcon && (
-        <span
-          aria-hidden
-          className="-mr-0.5 inline-flex size-[1.15em] items-center transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover/button:translate-x-0.5"
-        >
+        <span aria-hidden className="-mr-0.5 inline-flex size-[1.15em] items-center [&_svg]:size-full">
           {trailingIcon}
         </span>
+      )}
+      {variant === "cta" ? (
+        <span
+          aria-hidden
+          className={cn(
+            "inline-flex items-center justify-center rounded-full bg-accent-fg/18 transition-colors duration-(--duration-base) group-hover/button:bg-accent-fg/28",
+            ctaChip[size],
+          )}
+        >
+          <AnimatedArrow direction={arrowDirection} />
+        </span>
+      ) : (
+        arrow && <AnimatedArrow direction={arrowDirection} className="-mr-0.5" />
       )}
     </>
   );
 }
 
 /**
- * Renders a Next.js <Link> when `href` is set, otherwise a <button>.
- * Variants read semantic tokens, so the same button adapts to any section tone.
+ * Renders a Next.js <Link> for internal hrefs, a plain <a> for external,
+ * mailto and tel links, and a <button> otherwise.
  */
 export function Button(props: ButtonProps) {
-  if (props.href !== undefined) {
-    const { variant, size, fullWidth, className, leadingIcon, trailingIcon, children, ...rest } =
-      props;
-    return (
-      <Link {...rest} className={buttonStyles({ variant, size, fullWidth, className })}>
-        <Content leadingIcon={leadingIcon} trailingIcon={trailingIcon}>
-          {children}
-        </Content>
-      </Link>
-    );
-  }
-
   const {
-    variant,
-    size,
+    variant = "primary",
+    size = "md",
+    shape,
     fullWidth,
     className,
     leadingIcon,
     trailingIcon,
+    arrow,
+    loading,
+    noRipple,
     children,
-    type = "button",
     ...rest
   } = props;
+
+  const classes = buttonStyles({ variant, size, shape, fullWidth, className });
+  const content = (
+    <Content
+      variant={variant}
+      size={size}
+      leadingIcon={leadingIcon}
+      trailingIcon={trailingIcon}
+      arrow={arrow}
+      loading={loading}
+    >
+      {children}
+    </Content>
+  );
+  const ripples = !noRipple && RIPPLE_VARIANTS.includes(variant);
+  const withRipple =
+    <E extends HTMLElement>(handler?: (e: PointerEvent<E>) => void) =>
+    (e: PointerEvent<E>) => {
+      if (ripples && e.button === 0) spawnRipple(e, e.currentTarget);
+      handler?.(e);
+    };
+
+  if (rest.href !== undefined) {
+    const { href, onPointerDown, ...anchorRest } = rest as AsAnchor;
+    if (isExternal(href)) {
+      return (
+        <a {...anchorRest} href={href} className={classes} onPointerDown={withRipple(onPointerDown)}>
+          {content}
+        </a>
+      );
+    }
+    const linkRest = anchorRest as Omit<AsLink, keyof OwnProps | "href">;
+    return (
+      <Link {...linkRest} href={href} className={classes} onPointerDown={withRipple(onPointerDown)}>
+        {content}
+      </Link>
+    );
+  }
+
+  const { type = "button", onPointerDown, onClick, ...buttonRest } = rest as AsButton;
   return (
-    <button {...rest} type={type} className={buttonStyles({ variant, size, fullWidth, className })}>
-      <Content leadingIcon={leadingIcon} trailingIcon={trailingIcon}>
-        {children}
-      </Content>
+    <button
+      {...buttonRest}
+      type={type}
+      // Loading keeps full strength and focus, but ignores repeat activation.
+      onClick={(e) => (loading ? e.preventDefault() : onClick?.(e))}
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+      className={classes}
+      onPointerDown={withRipple(onPointerDown)}
+    >
+      {content}
     </button>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { SiteHeader } from "@/components/navigation";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
@@ -31,7 +32,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-tone="light" className={fontVariables}>
       <body className="min-h-dvh">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+        </MotionProvider>
       </body>
     </html>
   );

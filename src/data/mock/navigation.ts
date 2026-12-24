@@ -2,78 +2,82 @@ import type { SiteNavigation } from "@/types";
 
 export const navigation: SiteNavigation = {
   primary: [
+    { label: "Home", href: "/" },
     {
-      label: "Shop",
-      href: "/shop",
-      groups: [
-        {
-          label: "Devices",
-          links: [
-            { label: "Smartphones", href: "/shop/smartphones", icon: "smartphone" },
-            { label: "Laptops", href: "/shop/laptops", icon: "laptop" },
-            { label: "Wearables", href: "/shop/wearables", icon: "wearable" },
-            { label: "Cameras", href: "/shop/cameras", icon: "camera" },
-          ],
+      label: "Products",
+      href: "/products",
+      megaMenu: {
+        kind: "products",
+        collections: [
+          {
+            label: "All products",
+            href: "/products",
+            description: "The full NEXORA catalog",
+            icon: "grid",
+          },
+          {
+            label: "New arrivals",
+            href: "/products?sort=newest",
+            description: "Released in the last few months",
+            icon: "new",
+          },
+          {
+            label: "Bestsellers",
+            href: "/products?badge=bestseller",
+            description: "What other shoppers choose most",
+            icon: "star",
+          },
+          {
+            label: "On sale",
+            href: "/products?badge=sale",
+            description: "Current price drops",
+            icon: "deals",
+          },
+        ],
+        featuredProductSlugs: ["aura-pro-headphones", "vector-14-laptop"],
+        spotlight: {
+          title: "Pulse 7 is here",
+          description: "A 6.3-inch flagship with seven years of updates from the first day.",
+          href: "/products/pulse-7-smartphone",
+          cta: "Discover Pulse 7",
         },
-        {
-          label: "Sound and home",
-          links: [
-            { label: "Audio", href: "/shop/audio", icon: "audio" },
-            { label: "Smart home", href: "/shop/smart-home", icon: "smart-home" },
-            { label: "Gaming", href: "/shop/gaming", icon: "gaming" },
-            { label: "Accessories", href: "/shop/accessories", icon: "accessories" },
-          ],
-        },
-      ],
-      feature: {
-        title: "Pulse 7 is here",
-        description: "Seven years of updates, from the first day.",
-        href: "/products/pulse-7-smartphone",
       },
     },
-    { label: "New arrivals", href: "/shop?sort=newest", icon: "new" },
-    { label: "Deals", href: "/deals", icon: "deals" },
-    { label: "Support", href: "/support", icon: "support" },
+    {
+      label: "Categories",
+      href: "/categories",
+      megaMenu: {
+        kind: "categories",
+        footerLink: { label: "Browse all categories", href: "/categories" },
+      },
+    },
+    { label: "Brands", href: "/brands" },
+    { label: "About us", href: "/about" },
   ],
-  utility: [
-    { label: "Search", href: "/search", icon: "search" },
-    { label: "Wishlist", href: "/wishlist", icon: "wishlist" },
-    { label: "Account", href: "/account", icon: "account" },
-    { label: "Cart", href: "/cart", icon: "cart" },
-  ],
+  cta: { label: "Explore products", href: "/products" },
+  searchSuggestions: ["Noise cancelling", "Laptop", "Smartwatch", "Earbuds", "5K display"],
   footer: [
     {
       label: "Shop",
       links: [
-        { label: "All products", href: "/shop" },
-        { label: "New arrivals", href: "/shop?sort=newest" },
-        { label: "Deals", href: "/deals" },
-        { label: "Gift cards", href: "/gift-cards" },
-      ],
-    },
-    {
-      label: "Support",
-      links: [
-        { label: "Help center", href: "/support" },
-        { label: "Shipping", href: "/support/shipping" },
-        { label: "Returns", href: "/support/returns" },
-        { label: "Warranty", href: "/support/warranty" },
+        { label: "All products", href: "/products" },
+        { label: "New arrivals", href: "/products?sort=newest" },
+        { label: "Categories", href: "/categories" },
+        { label: "Brands", href: "/brands" },
       ],
     },
     {
       label: "Company",
       links: [
-        { label: "About", href: "/about" },
-        { label: "Stores", href: "/stores" },
-        { label: "Careers", href: "/careers" },
-        { label: "Contact", href: "/contact" },
+        { label: "About us", href: "/about" },
+        { label: "Contact", href: "/about#contact" },
+        { label: "Wishlist", href: "/wishlist" },
       ],
     },
   ],
   legal: [
     { label: "Privacy", href: "/legal/privacy" },
     { label: "Terms", href: "/legal/terms" },
-    { label: "Cookies", href: "/legal/cookies" },
   ],
   social: [
     { platform: "instagram", href: "https://instagram.com", label: "NEXORA on Instagram" },

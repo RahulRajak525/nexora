@@ -3,8 +3,11 @@ import {
   Cable,
   Gamepad2,
   Headphones,
+  Award,
   Heart,
   House,
+  Info,
+  LayoutGrid,
   Laptop,
   LifeBuoy,
   Monitor,
@@ -14,6 +17,7 @@ import {
   ShoppingBag,
   Smartphone,
   Sparkles,
+  Star,
   Tag,
   Truck,
   User,
@@ -47,6 +51,10 @@ export const iconRegistry = {
   support: LifeBuoy,
   new: Sparkles,
   deals: Tag,
+  grid: LayoutGrid,
+  star: Star,
+  brand: Award,
+  info: Info,
 } satisfies Record<IconKey, LucideIcon>;
 
 export interface IconProps extends LucideProps {

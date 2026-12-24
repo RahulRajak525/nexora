@@ -61,4 +61,8 @@ export type IconKey =
   | "returns"
   | "support"
   | "new"
-  | "deals";
+  | "deals"
+  | "grid"
+  | "star"
+  | "brand"
+  | "info";

@@ -1,0 +1,100 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, ShoppingBag } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button, type ButtonSize } from "@/components/ui/button";
+import { uiActions } from "@/lib/store/ui-store";
+import { cn } from "@/lib/utils";
+import type { ProductSummary, ProductVariant } from "@/types";
+import { cartActions } from "./cart-store";
+
+export interface AddToCartButtonProps {
+  product: ProductSummary;
+  /** Selected variant, when the product has options. */
+  variant?: ProductVariant;
+  quantity?: number;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  /** Open the bag drawer after adding. */
+  openCartOnAdd?: boolean;
+  className?: string;
+}
+
+const ADDED_MS = 1800;
+
+/**
+ * Adds a product to the bag and confirms in place: the bag icon morphs
+ * to a check, the button turns green, and screen readers hear the result.
+ */
+export function AddToCartButton({
+  product,
+  variant,
+  quantity = 1,
+  size = "md",
+  fullWidth,
+  openCartOnAdd,
+  className,
+}: AddToCartButtonProps) {
+  const [added, setAdded] = useState(false);
+  const stock = variant?.stock ?? product.stock;
+  const soldOut = stock.status === "out_of_stock";
+  const label = soldOut
+    ? "Sold out"
+    : added
+      ? "Added to bag"
+      : stock.status === "preorder"
+        ? "Pre-order"
+        : "Add to bag";
+
+  useEffect(() => {
+    if (!added) return;
+    const t = window.setTimeout(() => setAdded(false), ADDED_MS);
+    return () => window.clearTimeout(t);
+  }, [added]);
+
+  const add = () => {
+    cartActions.add(
+      {
+        productId: product.id,
+        variantId: variant?.id,
+        slug: product.slug,
+        name: product.name,
+        variantName: variant?.name,
+        image: product.images[0],
+        price: variant?.price ?? product.price,
+      },
+      quantity,
+    );
+    uiActions.announce(`${product.name}${variant ? `, ${variant.name},` : ""} added to your bag`);
+    setAdded(true);
+    if (openCartOnAdd) uiActions.open("cart");
+  };
+
+  return (
+    <Button
+      variant="primary"
+      size={size}
+      fullWidth={fullWidth}
+      disabled={soldOut}
+      onClick={add}
+      className={cn(added && "bg-success text-porcelain-0 hover:bg-success", className)}
+      leadingIcon={
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={added ? "added" : "idle"}
+            className="inline-flex size-full"
+            initial={{ scale: 0.4, opacity: 0, rotate: added ? -30 : 0 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            exit={{ scale: 0.4, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            {added ? <Check className="size-full" strokeWidth={2.2} /> : <ShoppingBag className="size-full" />}
+          </motion.span>
+        </AnimatePresence>
+      }
+    >
+      {label}
+    </Button>
+  );
+}

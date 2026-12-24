@@ -1,4 +1,4 @@
-import type { Category, Paginated, Product, ProductQuery } from "@/types";
+import type { Brand, Category, Paginated, Product, ProductQuery } from "@/types";
 
 /**
  * The contract every catalog source must satisfy.
@@ -12,4 +12,6 @@ export interface CatalogRepository {
   getProductBySlug(slug: string): Promise<Product | null>;
   listCategories(): Promise<Category[]>;
   getCategoryBySlug(slug: string): Promise<Category | null>;
+  listBrands(): Promise<Brand[]>;
+  getBrandBySlug(slug: string): Promise<Brand | null>;
 }

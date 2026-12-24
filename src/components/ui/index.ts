@@ -1,4 +1,12 @@
-export { Button, buttonStyles, type ButtonProps, type ButtonVariant, type ButtonSize } from "./button";
+export {
+  Button,
+  buttonStyles,
+  type ButtonProps,
+  type ButtonVariant,
+  type ButtonSize,
+  type ButtonShape,
+} from "./button";
+export { AnimatedArrow } from "./animated-arrow";
 export { IconButton, type IconButtonProps } from "./icon-button";
 export { Badge, productBadgeMap, stockBadgeMap, type BadgeProps, type BadgeVariant } from "./badge";
 export { Heading, type HeadingProps, type HeadingSize } from "./heading";

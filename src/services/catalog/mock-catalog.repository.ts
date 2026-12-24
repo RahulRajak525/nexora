@@ -1,5 +1,5 @@
-import { categories, products } from "@/data/mock";
-import type { Category, Paginated, Product, ProductQuery, ProductSort } from "@/types";
+import { brands, categories, products } from "@/data/mock";
+import type { Brand, Category, Paginated, Product, ProductQuery, ProductSort } from "@/types";
 import type { CatalogRepository } from "./catalog.repository";
 
 const DEFAULT_LIMIT = 24;
@@ -12,27 +12,38 @@ const sorters: Record<ProductSort, (a: Product, b: Product) => number> = {
   rating: (a, b) => b.rating.average - a.rating.average,
 };
 
-function matchesSearch(product: Product, term: string): boolean {
-  const needle = term.trim().toLowerCase();
-  if (!needle) return true;
-  return [product.name, product.tagline, product.brand, ...product.tags]
+/** Text a product can be found by. Shared with the search index. */
+export function productHaystack(product: Product): string {
+  const category = categories.find((c) => c.id === product.categoryId)?.name ?? "";
+  const brand = brands.find((b) => b.id === product.brandId)?.name ?? "";
+  return [product.name, product.tagline, category, brand, ...product.tags, ...product.highlights]
     .join(" ")
     .toLowerCase()
-    .includes(needle);
+    .replace(/-/g, " ");
+}
+
+function matchesSearch(product: Product, term: string): boolean {
+  const words = term.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const haystack = productHaystack(product);
+  return words.every((w) => haystack.includes(w));
 }
 
 export const mockCatalogRepository: CatalogRepository = {
   async listProducts(query: ProductQuery = {}): Promise<Paginated<Product>> {
-    const { categorySlug, featured, tags, search, sort = "featured" } = query;
+    const { categorySlug, brandSlug, badge, featured, tags, search, sort = "featured" } = query;
     const limit = query.limit ?? DEFAULT_LIMIT;
     const offset = query.offset ?? 0;
 
     const categoryId = categorySlug
       ? categories.find((c) => c.slug === categorySlug)?.id
       : undefined;
+    const brandId = brandSlug ? brands.find((b) => b.slug === brandSlug)?.id : undefined;
 
     const filtered = products
       .filter((p) => (categorySlug ? p.categoryId === categoryId : true))
+      .filter((p) => (brandSlug ? p.brandId === brandId : true))
+      .filter((p) => (badge ? p.badges.includes(badge) : true))
       .filter((p) => (featured === undefined ? true : p.isFeatured === featured))
       .filter((p) => (tags?.length ? tags.some((t) => p.tags.includes(t)) : true))
       .filter((p) => (search ? matchesSearch(p, search) : true))
@@ -56,5 +67,13 @@ export const mockCatalogRepository: CatalogRepository = {
 
   async getCategoryBySlug(slug: string): Promise<Category | null> {
     return categories.find((c) => c.slug === slug) ?? null;
+  },
+
+  async listBrands(): Promise<Brand[]> {
+    return [...brands].sort((a, b) => a.sortOrder - b.sortOrder);
+  },
+
+  async getBrandBySlug(slug: string): Promise<Brand | null> {
+    return brands.find((b) => b.slug === slug) ?? null;
   },
 };

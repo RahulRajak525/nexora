@@ -48,7 +48,7 @@ export interface Product {
   /** One-line positioning statement for cards and heroes. */
   tagline: string;
   description: string;
-  brand: string;
+  brandId: ID;
   categoryId: ID;
   /** Lowest purchasable price across variants. */
   price: Money;
@@ -88,6 +88,8 @@ export type ProductSort = "featured" | "newest" | "price-asc" | "price-desc" | "
 
 export interface ProductQuery {
   categorySlug?: string;
+  brandSlug?: string;
+  badge?: ProductBadge;
   featured?: boolean;
   tags?: string[];
   search?: string;

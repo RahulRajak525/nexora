@@ -3,6 +3,10 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    /* Anchored sections land below the fixed header. */
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    /* Reserve the scrollbar lane so locking scroll never shifts layout. */
+    scrollbar-gutter: stable;
   }
 
   body {

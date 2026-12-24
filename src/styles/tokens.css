@@ -49,6 +49,9 @@
   --nx-amber-600: #9a5b00;
   --nx-red-600: #c62a2f;
 
+  /* Layout */
+  --header-h: 4.5rem;
+
   /* Signature spectrum: reserved for edge-light and limited badges */
   --nx-spectrum: linear-gradient(
     120deg,
