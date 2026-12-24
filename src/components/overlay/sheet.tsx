@@ -9,7 +9,7 @@ import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { duration, ease } from "@/lib/animation/tokens";
 import { cn } from "@/lib/utils";
 
-export type SheetSide = "right" | "left" | "top";
+export type SheetSide = "right" | "left" | "top" | "full";
 
 const panelMotion: Record<SheetSide, Variants> = {
   right: {
@@ -27,12 +27,18 @@ const panelMotion: Record<SheetSide, Variants> = {
     visible: { y: 0, opacity: 1, transition: { duration: duration.slow, ease: ease.outExpo } },
     exit: { y: -16, opacity: 0, transition: { duration: duration.fast, ease: ease.outQuart } },
   },
+  full: {
+    hidden: { opacity: 0, scale: 0.985 },
+    visible: { opacity: 1, scale: 1, transition: { duration: duration.base, ease: ease.outExpo } },
+    exit: { opacity: 0, scale: 0.985, transition: { duration: duration.fast, ease: ease.outQuart } },
+  },
 };
 
 const placement: Record<SheetSide, string> = {
   right: "inset-y-0 right-0 h-dvh w-full sm:w-[min(28rem,100vw)] sm:border-l",
   left: "inset-y-0 left-0 h-dvh w-full sm:w-[min(28rem,100vw)] sm:border-r",
   top: "inset-x-0 top-0 max-h-dvh w-full border-b",
+  full: "inset-0 h-dvh w-full",
 };
 
 export interface SheetProps {
@@ -49,7 +55,7 @@ export interface SheetProps {
 }
 
 /**
- * Modal panel used by search, the bag and the mobile menu.
+ * Modal panel used by search, the bag, the mobile menu and the image viewer.
  * Portal to <body>, focus trap, scroll lock, Escape and backdrop to close.
  */
 export function Sheet({

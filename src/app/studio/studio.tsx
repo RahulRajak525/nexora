@@ -18,7 +18,7 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import HeroCanvas from "@/components/hero/hero-canvas";
 import { HeroMotion } from "@/components/hero/hero-motion";
-import { studioItems, type StudioAngle } from "./items";
+import { studioItems, studioScenes, type StudioAngle } from "./items";
 
 const SIZE = 1200;
 const FOV = 24;
@@ -108,13 +108,21 @@ function Framer({ angle, children }: { angle: StudioAngle; children: ReactNode }
     g.position.set(-center.x, -box.min.y, -center.z);
     const size = box.getSize(new Vector3());
     const radius = size.length() / 2;
-    const target = new Vector3(0, size.y / 2, 0);
+    const [fx, fy, fz] = angle.focus ?? [0, 0, 0];
+    const target = new Vector3(fx * size.x, size.y / 2 + fy * size.y, fz * size.z);
 
     const az = MathUtils.degToRad(angle.azimuth);
     const el = MathUtils.degToRad(angle.elevation);
-    const dist = (radius / Math.sin(MathUtils.degToRad(FOV / 2))) * (angle.zoom ?? 1) * 1.08;
-    const { camera, invalidate } = get();
-    camera.position.set(Math.sin(az) * Math.cos(el) * dist, target.y + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
+    const { camera, invalidate, size: view } = get();
+    // Fit the narrower field of view, so portrait and landscape shots both frame fully.
+    const vHalf = MathUtils.degToRad(FOV / 2);
+    const half = Math.min(vHalf, Math.atan(Math.tan(vHalf) * (view.width / view.height)));
+    const dist = (radius / Math.sin(half)) * (angle.zoom ?? 1) * 1.08;
+    camera.position.set(
+      target.x + Math.sin(az) * Math.cos(el) * dist,
+      target.y + Math.sin(el) * dist,
+      target.z + Math.cos(az) * Math.cos(el) * dist,
+    );
     camera.lookAt(target);
     camera.updateProjectionMatrix();
 
@@ -168,27 +176,56 @@ function Framer({ angle, children }: { angle: StudioAngle; children: ReactNode }
   );
 }
 
-function ProductShot({ id, angleIndex }: { id: string; angleIndex: number }) {
-  const item = studioItems.find((i) => i.id === id);
-  if (!item) return <p>Unknown item: {id}</p>;
-  const angle = item.angles[angleIndex] ?? item.angles[0];
+function Shot({
+  angle,
+  size,
+  transparent,
+  children,
+}: {
+  angle: StudioAngle;
+  size: [number, number];
+  transparent?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div id="shot" style={{ width: SIZE, height: SIZE }}>
+    <div id="shot" style={{ width: size[0], height: size[1] }}>
       <Canvas
         dpr={1}
         frameloop="demand"
         shadows={{ type: VSMShadowMap }}
         camera={{ fov: FOV, near: 0.05, far: 200 }}
-        gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: NeutralToneMapping, toneMappingExposure: 1 }}
+        gl={{ antialias: true, alpha: !!transparent, preserveDrawingBuffer: true, toneMapping: NeutralToneMapping, toneMappingExposure: 1 }}
+        onCreated={({ gl }) => transparent && gl.setClearColor(0x000000, 0)}
       >
-        <Backdrop />
+        {!transparent && <Backdrop />}
         <Environment />
         <ambientLight intensity={0.3} />
         <directionalLight position={[6, 3, -5]} intensity={0.9} color="#dfe5ff" />
         <directionalLight position={[0, 2, 8]} intensity={0.35} />
-        <Framer angle={angle}>{item.render()}</Framer>
+        <Framer angle={angle}>{children}</Framer>
       </Canvas>
     </div>
+  );
+}
+
+function ProductShot({ id, angleIndex, cutout, finish }: { id: string; angleIndex: number; cutout?: boolean; finish?: string | null }) {
+  const item = studioItems.find((i) => i.id === id);
+  if (!item) return <p>Unknown item: {id}</p>;
+  const render = (finish && item.finishes?.[finish]) || item.render;
+  return (
+    <Shot angle={item.angles[angleIndex] ?? item.angles[0]} size={[SIZE, SIZE]} transparent={cutout}>
+      {render()}
+    </Shot>
+  );
+}
+
+function SceneShot({ id }: { id: string }) {
+  const scene = studioScenes.find((s) => s.id === id);
+  if (!scene) return <p>Unknown scene: {id}</p>;
+  return (
+    <Shot angle={scene.angle} size={scene.size}>
+      {scene.render()}
+    </Shot>
   );
 }
 
@@ -211,8 +248,12 @@ function HeroShot() {
 }
 
 /**
- * Development studio. `?item=<slug>&angle=<n>` renders one product shot;
- * `?item=hero` renders the hero fallback; no query lists every item as JSON.
+ * Development studio.
+ *   ?item=<slug>&angle=<n>[&cutout=1]  one product shot (cutout: transparent)
+ *   ...&finish=<key>                   the same shot in another colour finish
+ *   ?scene=<id>                        a multi-product scene
+ *   ?item=hero                         the hero fallback
+ *   no query                           JSON list for the render script
  */
 export default function Studio() {
   const [params] = useState(() => new URLSearchParams(window.location.search));
@@ -222,13 +263,32 @@ export default function Studio() {
   }, []);
 
   const item = params.get("item");
-  if (!item) {
+  const scene = params.get("scene");
+  if (!item && !scene) {
+    const list = {
+      items: studioItems.map((i) => ({
+        id: i.id,
+        angles: i.angles.length,
+        cutout: i.cutout,
+        finishes: Object.keys(i.finishes ?? {}),
+      })),
+      scenes: studioScenes.map((s) => ({ id: s.id })),
+    };
     return (
       <pre id="studio-items" style={{ padding: 24 }}>
-        {JSON.stringify(studioItems.map((i) => ({ id: i.id, angles: i.angles.length })), null, 2)}
+        {JSON.stringify(list, null, 2)}
       </pre>
     );
   }
   if (!fontsReady) return null;
-  return item === "hero" ? <HeroShot /> : <ProductShot id={item} angleIndex={Number(params.get("angle") ?? 0)} />;
+  if (scene) return <SceneShot id={scene} />;
+  if (item === "hero") return <HeroShot />;
+  return (
+    <ProductShot
+      id={item!}
+      angleIndex={Number(params.get("angle") ?? 0)}
+      cutout={params.get("cutout") === "1"}
+      finish={params.get("finish")}
+    />
+  );
 }

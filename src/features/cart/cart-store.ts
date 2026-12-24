@@ -52,6 +52,18 @@ export const cartActions = {
   remove(id: string) {
     cartStore.set((s) => ({ lines: s.lines.filter((l) => l.id !== id) }));
   },
+  /** Put a removed line back where it was (undo). Merges if it was re-added meanwhile. */
+  restore(line: CartLine, index: number) {
+    cartStore.set((s) => {
+      const existing = s.lines.find((l) => l.id === line.id);
+      if (existing) {
+        return { lines: s.lines.map((l) => (l.id === line.id ? { ...l, quantity: clamp(l.quantity + line.quantity) } : l)) };
+      }
+      const lines = [...s.lines];
+      lines.splice(Math.min(index, lines.length), 0, line);
+      return { lines };
+    });
+  },
   clear() {
     cartStore.set({ lines: [] });
   },

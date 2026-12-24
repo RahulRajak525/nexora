@@ -4,8 +4,11 @@ import { StudioLoader } from "./studio-loader";
 
 export const metadata: Metadata = { title: "Render studio", robots: { index: false, follow: false } };
 
-/** Development-only render studio for product images. Not available in production. */
+/**
+ * Render studio for product images. Development only, unless a build opts in
+ * with NEXORA_STUDIO=1 (used to render against `next start` when needed).
+ */
 export default function StudioPage() {
-  if (process.env.NODE_ENV === "production") notFound();
+  if (process.env.NODE_ENV === "production" && process.env.NEXORA_STUDIO !== "1") notFound();
   return <StudioLoader />;
 }

@@ -16,6 +16,8 @@ export interface ProductCardProps {
   priority?: boolean;
   /** Responsive image sizes; defaults match ProductGrid columns. */
   sizes?: string;
+  /** feature: a larger spotlight card whose image fills the available height. */
+  variant?: "default" | "feature";
   className?: string;
 }
 
@@ -39,7 +41,8 @@ function Swatches({ colors, name }: { colors: string[]; name: string }) {
  * gently and cross-fades to a second angle. The whole card is one link,
  * with the wishlist and add-to-bag controls layered above it.
  */
-export function ProductCard({ product, eyebrow, priority, sizes = DEFAULT_SIZES, className }: ProductCardProps) {
+export function ProductCard({ product, eyebrow, priority, sizes = DEFAULT_SIZES, variant = "default", className }: ProductCardProps) {
+  const feature = variant === "feature";
   const href = `/products/${product.slug}`;
   const [front, alternate] = product.images;
   const discount = discountPercent(product.price, product.compareAtPrice);
@@ -65,7 +68,14 @@ export function ProductCard({ product, eyebrow, priority, sizes = DEFAULT_SIZES,
         className,
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-[#eceef1]">
+      <div
+        className={cn(
+          "relative aspect-square overflow-hidden rounded-lg bg-[#eceef1]",
+          feature && "lg:flex lg:aspect-auto lg:min-h-0 lg:flex-1 lg:items-center lg:justify-center lg:bg-studio lg:[container-type:size]",
+        )}
+      >
+        {/* Spotlight cards keep the whole render visible in a tall frame. */}
+        <div className={cn("absolute inset-0", feature && "lg:mask-soft lg:fit-square lg:relative lg:inset-auto")}>
         <Image
           src={front.src}
           alt={front.alt}
@@ -85,6 +95,7 @@ export function ProductCard({ product, eyebrow, priority, sizes = DEFAULT_SIZES,
             className={cn(imageClass, "scale-[1.02] opacity-0 group-hover/card:scale-[1.045] group-hover/card:opacity-100")}
           />
         )}
+        </div>
         {badges.length > 0 && (
           <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
             {badges.map((b) => (
@@ -95,12 +106,12 @@ export function ProductCard({ product, eyebrow, priority, sizes = DEFAULT_SIZES,
         <WishlistButton product={product} size="sm" className="absolute top-2.5 right-2.5 z-10" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 px-3 pt-4 pb-3">
+      <div className={cn("flex flex-col gap-2 px-3 pt-4 pb-3", feature ? "lg:px-5 lg:pt-5 lg:pb-4" : "flex-1")}>
         <div className="flex min-h-4 items-center justify-between gap-3">
           {eyebrow && <p className="text-caption text-fg-subtle">{eyebrow}</p>}
           <Swatches colors={product.swatches ?? []} name={product.name} />
         </div>
-        <h3 className="font-display text-title-md leading-tight font-semibold">
+        <h3 className={cn("font-display leading-tight font-semibold", feature ? "text-title-lg" : "text-title-md")}>
           {/* Stretched link: the whole card opens the product. */}
           <Link href={href} className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none">
             {product.name}

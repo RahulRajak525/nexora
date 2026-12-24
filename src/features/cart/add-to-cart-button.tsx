@@ -20,6 +20,10 @@ export interface AddToCartButtonProps {
   openCartOnAdd?: boolean;
   /** Short labels ("Add", "Added") for product cards. */
   compact?: boolean;
+  /** Block adding for reasons other than stock, e.g. the bag already holds the limit. */
+  disabled?: boolean;
+  /** Called after the line is added, e.g. to reset a quantity picker. */
+  onAdded?: () => void;
   className?: string;
 }
 
@@ -37,6 +41,8 @@ export function AddToCartButton({
   fullWidth,
   openCartOnAdd,
   compact,
+  disabled,
+  onAdded,
   className,
 }: AddToCartButtonProps) {
   const [added, setAdded] = useState(false);
@@ -77,13 +83,15 @@ export function AddToCartButton({
         slug: product.slug,
         name: product.name,
         variantName: variant?.name,
-        image: product.images[0],
+        image: variant?.images?.[0] ?? product.images[0],
         price: variant?.price ?? product.price,
       },
       quantity,
     );
-    uiActions.announce(`${product.name}${variant ? `, ${variant.name},` : ""} added to your bag`);
+    const units = quantity > 1 ? `${quantity} × ` : "";
+    uiActions.announce(`${units}${product.name}${variant ? `, ${variant.name},` : ""} added to your bag`);
     setAdded(true);
+    onAdded?.();
     if (openCartOnAdd) uiActions.open("cart");
   };
 
@@ -92,7 +100,7 @@ export function AddToCartButton({
       variant="primary"
       size={size}
       fullWidth={fullWidth}
-      disabled={soldOut}
+      disabled={soldOut || disabled}
       onClick={add}
       aria-label={compact ? compactName : undefined}
       className={cn(added && "bg-success text-porcelain-0 hover:bg-success", className)}

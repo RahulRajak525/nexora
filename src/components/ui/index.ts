@@ -13,3 +13,5 @@ export { Heading, type HeadingProps, type HeadingSize } from "./heading";
 export { Text, type TextProps, type TextSize, type TextTone } from "./text";
 export { Icon, iconRegistry, type IconProps } from "./icon";
 export { Price, type PriceProps } from "./price";
+export { Carousel } from "./carousel";
+export { QuantityStepper, type QuantityStepperProps } from "./quantity-stepper";

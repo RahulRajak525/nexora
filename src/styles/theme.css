@@ -149,6 +149,8 @@
   --animate-word-in: word-in 1100ms var(--ease-out-expo) both;
   --animate-float-y: float-y 7s var(--ease-in-out-quart) infinite;
   --animate-spin-slow: spin 140s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 24s ease-in-out infinite alternate-reverse;
   --animate-scroll-cue: scroll-cue 2.2s var(--ease-in-out-quart) infinite;
 
   @keyframes fade-in {
@@ -226,6 +228,14 @@
     }
     50% {
       transform: translateY(-8px);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(70px, -50px, 0) scale(1.18);
     }
   }
   @keyframes scroll-cue {

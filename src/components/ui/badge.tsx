@@ -9,6 +9,7 @@ export type BadgeVariant =
   | "success"
   | "warning"
   | "danger"
+  | "signal"
   | "spectrum";
 
 const variants: Record<BadgeVariant, string> = {
@@ -18,6 +19,7 @@ const variants: Record<BadgeVariant, string> = {
   success: "bg-success/12 text-success",
   warning: "bg-warning/14 text-warning",
   danger: "bg-danger/12 text-danger",
+  signal: "bg-signal/12 text-signal",
   /* Signature fill. Use for "limited" and launch moments only. */
   spectrum: "bg-spectrum text-porcelain-0",
 };
@@ -70,7 +72,8 @@ export function Badge({
 
 export const productBadgeMap: Record<ProductBadge, { label: string; variant: BadgeVariant }> = {
   new: { label: "New", variant: "accent" },
-  bestseller: { label: "Bestseller", variant: "neutral" },
+  bestseller: { label: "Best seller", variant: "neutral" },
+  trending: { label: "Trending", variant: "signal" },
   sale: { label: "Sale", variant: "danger" },
   limited: { label: "Limited edition", variant: "spectrum" },
   exclusive: { label: "Online exclusive", variant: "outline" },

@@ -58,19 +58,21 @@ export const navigation: SiteNavigation = {
   searchSuggestions: ["Noise cancelling", "OLED TV", "Smartwatch", "Gaming", "Soundbar"],
   footer: [
     {
-      label: "Shop",
+      label: "Support",
       links: [
-        { label: "All products", href: "/products" },
-        { label: "New arrivals", href: "/products?sort=newest" },
-        { label: "Categories", href: "/categories" },
-        { label: "Brands", href: "/brands" },
+        { label: "Help centre", href: "/support" },
+        { label: "Shipping", href: "/support/shipping" },
+        { label: "Returns", href: "/support/returns" },
+        { label: "Warranty", href: "/support/warranty" },
+        { label: "Contact us", href: "/support/contact" },
       ],
     },
     {
       label: "Company",
       links: [
         { label: "About us", href: "/about" },
-        { label: "Contact", href: "/about#contact" },
+        { label: "Brands", href: "/brands" },
+        { label: "All products", href: "/products" },
         { label: "Wishlist", href: "/wishlist" },
       ],
     },
@@ -78,6 +80,7 @@ export const navigation: SiteNavigation = {
   legal: [
     { label: "Privacy", href: "/legal/privacy" },
     { label: "Terms", href: "/legal/terms" },
+    { label: "Cookies", href: "/legal/cookies" },
   ],
   social: [
     { platform: "instagram", href: "https://instagram.com", label: "NEXORA on Instagram" },

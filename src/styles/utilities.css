@@ -122,3 +122,20 @@
     background-size: 100% 1px;
   }
 }
+
+/* Matches the render studio sweep, so product renders sit seamlessly in any frame. */
+@utility bg-studio {
+  background-image: linear-gradient(180deg, #f3f4f6 0%, #eceef1 55%, #e2e5ea 100%);
+}
+
+/* Feathers a product render's edges into a matching bg-studio frame. */
+@utility mask-soft {
+  -webkit-mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+}
+
+/* Square box that fits inside a [container-type:size] parent. */
+@utility fit-square {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}

@@ -29,6 +29,19 @@ function matchesSearch(product: Product, term: string): boolean {
   return words.every((w) => haystack.includes(w));
 }
 
+/**
+ * How well `other` complements `product`: same category first, then shared
+ * tags, the same brand and a similar price. Phase 2 can swap in a
+ * recommendations service behind the same repository method.
+ */
+export function relatedScore(product: Product, other: Product): number {
+  const sameCategory = product.categoryId === other.categoryId ? 10 : 0;
+  const sharedTags = other.tags.filter((t) => product.tags.includes(t)).length * 3;
+  const sameBrand = product.brandId === other.brandId ? 2 : 0;
+  const priceRatio = Math.min(product.price.amount, other.price.amount) / Math.max(product.price.amount, other.price.amount);
+  return sameCategory + sharedTags + sameBrand + priceRatio * 2;
+}
+
 export const mockCatalogRepository: CatalogRepository = {
   async listProducts(query: ProductQuery = {}): Promise<Paginated<Product>> {
     const { categorySlug, brandSlug, badge, featured, tags, search, sort = "featured" } = query;
@@ -59,6 +72,17 @@ export const mockCatalogRepository: CatalogRepository = {
 
   async getProductBySlug(slug: string): Promise<Product | null> {
     return products.find((p) => p.slug === slug) ?? null;
+  },
+
+  async listRelatedProducts(productId: string, limit: number): Promise<Product[]> {
+    const product = products.find((p) => p.id === productId);
+    if (!product) return [];
+    return products
+      .filter((p) => p.id !== productId && p.stock.status !== "out_of_stock")
+      .map((p) => ({ p, score: relatedScore(product, p) }))
+      .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name))
+      .slice(0, limit)
+      .map(({ p }) => p);
   },
 
   async listCategories(): Promise<Category[]> {

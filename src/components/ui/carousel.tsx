@@ -2,13 +2,19 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { IconButton } from "@/components/ui/icon-button";
+import { cn } from "@/lib/utils";
+import { IconButton } from "./icon-button";
 
-interface CategoryCarouselProps {
+interface CarouselProps {
   /** Heading block shown left of the controls. */
   header: ReactNode;
-  /** Accessible name for the scrolling region. */
+  /** Accessible name for the scrolling list. */
   label: string;
+  /** Names for the arrow buttons, e.g. "Previous reviews". */
+  previousLabel?: string;
+  nextLabel?: string;
+  /** Width classes for each slide. */
+  itemClassName?: string;
   children: ReactNode;
 }
 
@@ -16,7 +22,14 @@ interface CategoryCarouselProps {
  * Horizontal, snap-scrolling rail. Touch and trackpads scroll natively;
  * the arrow buttons page by most of a viewport and disable at the ends.
  */
-export function CategoryCarousel({ header, label, children }: CategoryCarouselProps) {
+export function Carousel({
+  header,
+  label,
+  previousLabel = "Previous",
+  nextLabel = "Next",
+  itemClassName = "w-[78%] xs:w-[46%] md:w-[31%] lg:w-[calc((100%-3rem)/4)]",
+  children,
+}: CarouselProps) {
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -59,8 +72,8 @@ export function CategoryCarousel({ header, label, children }: CategoryCarouselPr
       <div className="flex items-end justify-between gap-6">
         {header}
         <div className="hidden shrink-0 gap-2 sm:flex">
-          <IconButton aria-label="Previous categories" icon={<ChevronLeft />} variant="outline" disabled={edges.start} onClick={() => page(-1)} />
-          <IconButton aria-label="Next categories" icon={<ChevronRight />} variant="outline" disabled={edges.end} onClick={() => page(1)} />
+          <IconButton aria-label={previousLabel} icon={<ChevronLeft />} variant="outline" disabled={edges.start} onClick={() => page(-1)} />
+          <IconButton aria-label={nextLabel} icon={<ChevronRight />} variant="outline" disabled={edges.end} onClick={() => page(1)} />
         </div>
       </div>
       <ul
@@ -69,7 +82,7 @@ export function CategoryCarousel({ header, label, children }: CategoryCarouselPr
         className="-mx-gutter flex snap-x snap-mandatory scroll-px-gutter gap-4 overflow-x-auto overscroll-x-contain px-gutter pt-1 pb-6 scrollbar-none"
       >
         {Children.map(children, (child) => (
-          <li className="w-[78%] shrink-0 snap-start xs:w-[46%] md:w-[31%] lg:w-[calc((100%-3rem)/4)]">{child}</li>
+          <li className={cn("shrink-0 snap-start", itemClassName)}>{child}</li>
         ))}
       </ul>
     </div>

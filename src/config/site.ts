@@ -14,6 +14,8 @@ export const siteConfig = {
   locale: "en-US",
   currency: "USD" as CurrencyCode,
   supportEmail: "support@nexora.example",
+  /** Static so pages prerender; update each January. */
+  copyrightYear: 2026,
   /** Free-shipping threshold in minor units. */
   freeShippingThreshold: 9900,
 } as const;

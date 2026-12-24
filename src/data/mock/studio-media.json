@@ -1,0 +1,30 @@
+{
+  "cutouts": {
+    "aura-pro-headphones": {
+      "src": "/images/cutouts/aura-pro-headphones.webp",
+      "width": 828,
+      "height": 944,
+      "blurDataURL": "data:image/webp;base64,UklGRlQBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSKMAAAABgGLb2rLlPM/zR6x9iWSJRNYJuLtDpLpLtuTaSe5MA5LNwB0+/8cQERNApJgJySqAJiE4ZWUOEsfM1+Pdaz8aYdS6dULzUy4atTqHCMttWAiWHcSo64xSRrMQpaAEDaEDmSjZ5+uGgFHh3uQjZ65bikGCBdfdJOP2352Mmnfda2XfdftCRp3r7uXk1RztOggIqUtbFUVFWSkmRAqoAEKsCEkCAFZQOCCKAAAAUAIAnQEqEAAQAALATCWMAuwGK7ZgBnzZjgMAAP7LphfhX7xLl/SCHb5knqlw+kI7x07vBThJ9H95M1PH4d9dlhB/7EwHcv5V6+PXnorY+yCkNkb9Bi1sOj+5+3lqMS56LwofnBUjz+bVMrSXJNPylOyHXsfhwytGBC/t3OD/c018DvHz9vJNRXAA"
+    },
+    "drift-earbuds": {
+      "src": "/images/cutouts/drift-earbuds.webp",
+      "width": 1072,
+      "height": 722,
+      "blurDataURL": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSKAAAAABgGLb2rLlvvK7uzT/cXensojQ6CR3GQPNIZNYVLekmTlAdoeL2wgiYgLwL6U2KKXFV0LgoxCfCaRGJxeX+y0QHySSp3zhM/fsEAA0hnj3+PhwzzaoTyb4SPKBHdAAFFr4wufnF7Z+IoAVPr7w6vysGRIQdmvxObdmO5d4PGUHjPa81ZP99qqisvpYkxmQyO6KhkI+twUCPxSQnwj52S8DVlA4IHwAAABwAgCdASoQABAAAsBMJZwAdoARB5eWmUWOLEAAAP76Fa1yeP9kVlXfA3+v/FtMc1EDXh27qM33Jj7PV4i+KjglP0J5xUQXN0/uMrZIR7bA/ncP12RX/sae7LNuD9O1fu/QB69DrDndGoy7OGKEwaGCCip9avUe7FrwwAAA"
+    }
+  },
+  "scenes": {
+    "brand-desk": {
+      "src": "/images/scenes/brand-desk.webp",
+      "width": 1600,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAwAAsBMJZQAAqzEi28MAAD++XTqvh/wnAuMA4QHtubJio+E3weG9wTKyE9Hesl7V2a9oLnZegRxk0H5zVoXYTwfNmG0/ispJJnFzV/DYEB8AAA="
+    },
+    "brand-sound": {
+      "src": "/images/scenes/brand-sound.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoNABAAAsBMJaQAAudMueYgAAD++WtD3WagC5psoJZi826HIdMenNXgQAA="
+    }
+  }
+}

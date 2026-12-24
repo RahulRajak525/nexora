@@ -49,6 +49,14 @@ export async function getProductBySlug(slug: string) {
   return repository.getProductBySlug(slug);
 }
 
+/** Products to show under "You may also like" on a product page. */
+export async function getRelatedProducts(productId: string, limit = 4) {
+  "use cache";
+  cacheTag(catalogTags.products);
+  const items = await repository.listRelatedProducts(productId, limit);
+  return items.map(toSummary);
+}
+
 /** Summaries for a hand-picked list, in the order given. Unknown slugs are skipped. */
 export async function getProductSummaries(slugs: string[]) {
   "use cache";

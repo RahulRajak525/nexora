@@ -26,12 +26,11 @@ export function ProductBadge(props: ProductBadgeProps) {
   );
 }
 
-/** Up to two badges: the discount first, then the most important label. */
+/** Up to two badges: the discount first, then labels by importance. */
 export function pickBadges(badges: ProductBadgeType[], discount: number | null): ProductBadgeProps[] {
-  const order: ProductBadgeType[] = ["limited", "new", "bestseller", "exclusive"];
-  const label = order.find((b) => badges.includes(b));
+  const order: ProductBadgeType[] = ["limited", "trending", "bestseller", "new", "exclusive"];
   const picked: ProductBadgeProps[] = [];
   if (discount) picked.push({ type: "discount", percent: discount });
-  if (label) picked.push({ type: label });
+  for (const b of order) if (badges.includes(b)) picked.push({ type: b });
   return picked.slice(0, 2);
 }

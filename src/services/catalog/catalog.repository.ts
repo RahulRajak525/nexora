@@ -10,6 +10,8 @@ import type { Brand, Category, Paginated, Product, ProductQuery } from "@/types"
 export interface CatalogRepository {
   listProducts(query?: ProductQuery): Promise<Paginated<Product>>;
   getProductBySlug(slug: string): Promise<Product | null>;
+  /** Products to suggest alongside one product, best match first. */
+  listRelatedProducts(productId: string, limit: number): Promise<Product[]>;
   listCategories(): Promise<Category[]>;
   getCategoryBySlug(slug: string): Promise<Category | null>;
   listBrands(): Promise<Brand[]>;

@@ -67,4 +67,7 @@ export type IconKey =
   | "brand"
   | "info"
   | "tv"
-  | "speaker";
+  | "speaker"
+  | "quality"
+  | "secure"
+  | "trending";

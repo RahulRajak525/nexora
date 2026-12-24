@@ -1,5 +1,5 @@
 import type { Money, Product, ProductRating, ProductVariant, StockInfo } from "@/types";
-import { productImages } from "./media";
+import { finishImages, productImages } from "./media";
 
 /*
  * Demo catalog: 21 products across 8 categories. Shapes match the Product
@@ -25,7 +25,7 @@ function colors(sku: string, price: Money, list: [name: string, swatch: string, 
   }));
 }
 
-export const products: Product[] = [
+const catalog: Product[] = [
   // ---------- Smartphones
   {
     id: "prd_pulse_7",
@@ -38,7 +38,7 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_phones",
     price: usd(899),
-    images: productImages("pulse-7-smartphone", ["Pulse 7 in graphite, front three-quarter view", "Pulse 7 back with triple camera"]),
+    images: productImages("pulse-7-smartphone", ["Pulse 7 in graphite, front three-quarter view", "Pulse 7 back with triple camera", "Pulse 7 face-on, showing the edge-to-edge display", "Close-up of the Pulse 7 triple camera"]),
     badges: ["new"],
     rating: demo(4.7, 612),
     stock: stock(310),
@@ -70,7 +70,7 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_phones",
     price: usd(599),
-    images: productImages("pulse-7-lite", ["Pulse 7 Lite in porcelain, front three-quarter view", "Pulse 7 Lite back with dual camera"]),
+    images: productImages("pulse-7-lite", ["Pulse 7 Lite in porcelain, front three-quarter view", "Pulse 7 Lite back with dual camera", "Pulse 7 Lite face-on, showing the display", "Close-up of the Pulse 7 Lite dual camera"]),
     badges: ["bestseller"],
     rating: demo(4.6, 1385),
     stock: stock(420),
@@ -98,7 +98,7 @@ export const products: Product[] = [
     categoryId: "cat_phones",
     price: usd(399),
     compareAtPrice: usd(449),
-    images: productImages("pulse-6a", ["Pulse 6a in ion blue, front three-quarter view", "Pulse 6a back in ion blue"]),
+    images: productImages("pulse-6a", ["Pulse 6a in ion blue, front three-quarter view", "Pulse 6a back in ion blue", "Pulse 6a face-on, showing the display", "Close-up of the Pulse 6a camera"]),
     badges: ["sale"],
     rating: demo(4.4, 2210),
     stock: stock(12),
@@ -127,7 +127,7 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_laptops",
     price: usd(1299),
-    images: productImages("vector-14-laptop", ["Vector 14 in silver, open, front three-quarter view", "Vector 14 from the side, showing its thin profile"]),
+    images: productImages("vector-14-laptop", ["Vector 14 in silver, open, front three-quarter view", "Vector 14 from the side, showing its thin profile", "Vector 14 from behind, showing the aluminium lid", "Close-up of the Vector 14 keyboard and trackpad"]),
     badges: ["exclusive"],
     rating: demo(4.6, 384),
     stock: stock(42),
@@ -158,8 +158,8 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_laptops",
     price: usd(2199),
-    images: productImages("vector-16-pro", ["Vector 16 Pro in space black, open, front three-quarter view", "Vector 16 Pro from the side"]),
-    badges: ["new"],
+    images: productImages("vector-16-pro", ["Vector 16 Pro in space black, open, front three-quarter view", "Vector 16 Pro from the side", "Vector 16 Pro from behind, showing the lid", "Close-up of the Vector 16 Pro keyboard and trackpad"]),
+    badges: ["new", "trending"],
     rating: demo(4.8, 141),
     stock: stock(26),
     variants: [],
@@ -186,7 +186,7 @@ export const products: Product[] = [
     categoryId: "cat_laptops",
     price: usd(999),
     compareAtPrice: usd(1099),
-    images: productImages("vector-air-13", ["Vector Air 13 in champagne, open, front three-quarter view", "Vector Air 13 from the side"]),
+    images: productImages("vector-air-13", ["Vector Air 13 in champagne, open, front three-quarter view", "Vector Air 13 from the side", "Vector Air 13 from behind, showing the lid", "Close-up of the Vector Air 13 keyboard and trackpad"]),
     badges: ["sale"],
     rating: demo(4.5, 862),
     stock: stock(64),
@@ -216,7 +216,7 @@ export const products: Product[] = [
     categoryId: "cat_headphones",
     price: usd(349),
     compareAtPrice: usd(399),
-    images: productImages("aura-pro-headphones", ["Aura Pro in graphite, front three-quarter view", "Aura Pro from the side, showing the cushions"]),
+    images: productImages("aura-pro-headphones", ["Aura Pro in graphite, front three-quarter view", "Aura Pro from the side, showing the cushions", "Aura Pro face-on, showing the headband", "Close-up of an Aura Pro ear cup"]),
     badges: ["bestseller", "sale"],
     rating: demo(4.8, 2184),
     stock: stock(142),
@@ -244,7 +244,7 @@ export const products: Product[] = [
     brandId: "brand_aurelle",
     categoryId: "cat_headphones",
     price: usd(279),
-    images: productImages("aura-studio", ["Aura Studio in porcelain, front three-quarter view", "Aura Studio from the side"]),
+    images: productImages("aura-studio", ["Aura Studio in porcelain, front three-quarter view", "Aura Studio from the side", "Aura Studio face-on, showing the headband", "Close-up of an Aura Studio ear cup"]),
     badges: ["new"],
     rating: demo(4.7, 96),
     stock: stock(80),
@@ -271,7 +271,7 @@ export const products: Product[] = [
     categoryId: "cat_headphones",
     price: usd(149),
     compareAtPrice: usd(179),
-    images: productImages("drift-earbuds", ["Drift Buds beside their charging case", "Drift Buds case from above"]),
+    images: productImages("drift-earbuds", ["Drift Buds beside their charging case", "Drift Buds case from above", "Drift Buds and case from the side", "Close-up of the Drift Buds case and status light"]),
     badges: ["sale"],
     rating: demo(4.3, 1740),
     stock: stock(540),
@@ -299,7 +299,7 @@ export const products: Product[] = [
     brandId: "brand_kairo",
     categoryId: "cat_watches",
     price: usd(399),
-    images: productImages("orbit-watch", ["Orbit Watch in titanium with a graphite band", "Orbit Watch from the side, showing the crown"]),
+    images: productImages("orbit-watch", ["Orbit Watch in titanium with a graphite band", "Orbit Watch from the side, showing the crown", "Orbit Watch face-on, showing the dial", "Close-up of the Orbit Watch case and crown"]),
     badges: [],
     rating: demo(4.5, 921),
     stock: stock(220),
@@ -326,8 +326,8 @@ export const products: Product[] = [
     brandId: "brand_kairo",
     categoryId: "cat_watches",
     price: usd(249),
-    images: productImages("orbit-active", ["Orbit Active with an ion blue sport band", "Orbit Active from the side"]),
-    badges: ["new"],
+    images: productImages("orbit-active", ["Orbit Active with an ion blue sport band", "Orbit Active from the side", "Orbit Active face-on, showing the dial", "Close-up of the Orbit Active case and crown"]),
+    badges: ["new", "trending"],
     rating: demo(4.4, 208),
     stock: stock(150),
     variants: colors("KR-ORB-A", usd(249), [["Ion blue", "#3b55ff", 90], ["Mint", "#7fd1b0", 60]]),
@@ -355,8 +355,8 @@ export const products: Product[] = [
     brandId: "brand_lumetric",
     categoryId: "cat_tv",
     price: usd(1899),
-    images: productImages("vista-oled-65", ["Vista OLED 65 on its pedestal stand", "Vista OLED 65 from the side, showing its slim panel"]),
-    badges: ["bestseller"],
+    images: productImages("vista-oled-65", ["Vista OLED 65 on its pedestal stand", "Vista OLED 65 from the side, showing its slim panel", "Vista OLED 65 face-on", "Close-up of the Vista OLED 65 pedestal stand"]),
+    badges: ["bestseller", "trending"],
     rating: demo(4.8, 534),
     stock: stock(34),
     variants: [],
@@ -383,7 +383,7 @@ export const products: Product[] = [
     categoryId: "cat_tv",
     price: usd(999),
     compareAtPrice: usd(1199),
-    images: productImages("vista-qled-55", ["Vista QLED 55 on slim feet", "Vista QLED 55 from the side"]),
+    images: productImages("vista-qled-55", ["Vista QLED 55 on slim feet", "Vista QLED 55 from the side", "Vista QLED 55 face-on", "Close-up of the Vista QLED 55 feet"]),
     badges: ["sale"],
     rating: demo(4.5, 1022),
     stock: stock(58),
@@ -412,8 +412,8 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_speakers",
     price: usd(249),
-    images: productImages("halo-smart-speaker", ["Halo Speaker in charcoal fabric", "Halo Speaker from above, showing the light ring"]),
-    badges: ["new"],
+    images: productImages("halo-smart-speaker", ["Halo Speaker in charcoal fabric", "Halo Speaker from above, showing the light ring", "Halo Speaker from the right", "Close-up of the Halo Speaker light ring"]),
+    badges: ["new", "trending"],
     rating: demo(4.4, 156),
     stock: { status: "preorder" },
     variants: colors("NX-HAL-SPK", usd(249), [["Charcoal", "#2c3039", 0], ["Chalk", "#e6e2da", 0]]).map((v) => ({ ...v, stock: { status: "preorder" as const } })),
@@ -438,7 +438,7 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_speakers",
     price: usd(129),
-    images: productImages("halo-mini", ["Halo Mini in sand fabric", "Halo Mini from above"]),
+    images: productImages("halo-mini", ["Halo Mini in sand fabric", "Halo Mini from above", "Halo Mini from the right", "Close-up of the Halo Mini light ring"]),
     badges: [],
     rating: demo(4.5, 688),
     stock: stock(230),
@@ -464,7 +464,7 @@ export const products: Product[] = [
     brandId: "brand_aurelle",
     categoryId: "cat_speakers",
     price: usd(499),
-    images: productImages("aurelle-stage-soundbar", ["Aurelle Stage soundbar, front three-quarter view", "Aurelle Stage soundbar from above"]),
+    images: productImages("aurelle-stage-soundbar", ["Aurelle Stage soundbar, front three-quarter view", "Aurelle Stage soundbar from above", "Aurelle Stage soundbar from the front", "Close-up of the Aurelle Stage soundbar end"]),
     badges: [],
     rating: demo(4.6, 402),
     stock: stock(74),
@@ -492,8 +492,8 @@ export const products: Product[] = [
     brandId: "brand_vanta",
     categoryId: "cat_gaming",
     price: usd(79),
-    images: productImages("vanta-controller", ["Vanta Controller in carbon, from above", "Vanta Controller from the front"]),
-    badges: ["bestseller"],
+    images: productImages("vanta-controller", ["Vanta Controller in carbon, from above", "Vanta Controller from the front", "Vanta Controller from directly above", "Close-up of the Vanta Controller sticks and buttons"]),
+    badges: ["bestseller", "trending"],
     rating: demo(4.7, 3312),
     stock: stock(610),
     variants: colors("VN-CTL-01", usd(79), [["Carbon", "#1d2027", 380], ["Porcelain", "#e8eaee", 230]]),
@@ -518,7 +518,7 @@ export const products: Product[] = [
     brandId: "brand_vanta",
     categoryId: "cat_gaming",
     price: usd(149),
-    images: productImages("vanta-pro-headset", ["Vanta Pro Headset with boom microphone", "Vanta Pro Headset from the side"]),
+    images: productImages("vanta-pro-headset", ["Vanta Pro Headset with boom microphone", "Vanta Pro Headset from the side", "Vanta Pro Headset face-on", "Close-up of the Vanta Pro ear cup and microphone"]),
     badges: [],
     rating: demo(4.5, 774),
     stock: stock(190),
@@ -544,7 +544,7 @@ export const products: Product[] = [
     brandId: "brand_vanta",
     categoryId: "cat_gaming",
     price: usd(89),
-    images: productImages("vanta-glide-mouse", ["Vanta Glide mouse, front three-quarter view", "Vanta Glide mouse from the side"]),
+    images: productImages("vanta-glide-mouse", ["Vanta Glide mouse, front three-quarter view", "Vanta Glide mouse from the side", "Vanta Glide mouse from above", "Vanta Glide mouse from behind"]),
     badges: ["new"],
     rating: demo(4.6, 129),
     stock: stock(9),
@@ -572,7 +572,7 @@ export const products: Product[] = [
     brandId: "brand_nexora",
     categoryId: "cat_smart_home",
     price: usd(199),
-    images: productImages("halo-hub-display", ["Halo Hub smart display, front three-quarter view", "Halo Hub from the side"]),
+    images: productImages("halo-hub-display", ["Halo Hub smart display, front three-quarter view", "Halo Hub from the side", "Halo Hub from the right, showing the home screen", "Halo Hub from behind, showing the speaker base"]),
     badges: [],
     rating: demo(4.3, 517),
     stock: stock(120),
@@ -599,8 +599,8 @@ export const products: Product[] = [
     categoryId: "cat_smart_home",
     price: usd(99),
     compareAtPrice: usd(129),
-    images: productImages("sentry-cam", ["Sentry Cam indoor camera, front three-quarter view", "Sentry Cam from the side"]),
-    badges: ["sale"],
+    images: productImages("sentry-cam", ["Sentry Cam indoor camera, front three-quarter view", "Sentry Cam from the side", "Sentry Cam face-on", "Close-up of the Sentry Cam lens"]),
+    badges: ["sale", "bestseller"],
     rating: demo(4.2, 1460),
     stock: stock(300),
     variants: [],
@@ -616,3 +616,32 @@ export const products: Product[] = [
     updatedAt: "2026-10-30T09:00:00.000Z",
   },
 ];
+
+const slugify = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
+
+/** Swap the default colour in an alt text for the variant's, or name it when absent. */
+function recolor(alt: string, from: string | undefined, to: string) {
+  const pattern = from ? new RegExp(`\\b${from}\\b`, "i") : null;
+  return pattern?.test(alt) ? alt.replace(pattern, to.toLowerCase()) : `${alt}, in ${to.toLowerCase()}`;
+}
+
+/**
+ * Colour variants with their own renders get their own gallery. The first
+ * colour is the default finish, shown by the product images.
+ */
+function withVariantImages(product: Product): Product {
+  const colorOf = (v: ProductVariant) => v.options.find((o) => o.name === "Color")?.value;
+  const base = product.variants[0] && colorOf(product.variants[0]);
+  if (!base) return product;
+  return {
+    ...product,
+    variants: product.variants.map((v) => {
+      const color = colorOf(v);
+      if (!color || color === base) return v;
+      const images = finishImages(product.slug, slugify(color), product.images.map((i) => recolor(i.alt, base, color)));
+      return images ? { ...v, images } : v;
+    }),
+  };
+}
+
+export const products: Product[] = catalog.map(withVariantImages);

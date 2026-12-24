@@ -8,7 +8,7 @@ export interface StockInfo {
   quantity?: number;
 }
 
-export type ProductBadge = "new" | "bestseller" | "sale" | "limited" | "exclusive";
+export type ProductBadge = "new" | "bestseller" | "trending" | "sale" | "limited" | "exclusive";
 
 export interface ProductRating {
   average: number;
@@ -43,6 +43,8 @@ export interface ProductVariant {
   price: Money;
   compareAtPrice?: Money;
   stock: StockInfo;
+  /** Gallery for this variant, e.g. another colour. Falls back to the product images. */
+  images?: ImageAsset[];
 }
 
 export interface Product {

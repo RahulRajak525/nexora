@@ -8,6 +8,9 @@ import {
   House,
   Info,
   LayoutGrid,
+  Lock,
+  Gem,
+  TrendingUp,
   Laptop,
   LifeBuoy,
   Monitor,
@@ -59,6 +62,9 @@ export const iconRegistry = {
   info: Info,
   tv: Tv,
   speaker: Speaker,
+  quality: Gem,
+  secure: Lock,
+  trending: TrendingUp,
 } satisfies Record<IconKey, LucideIcon>;
 
 export interface IconProps extends LucideProps {

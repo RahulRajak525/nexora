@@ -6,3 +6,5 @@ export type * from "./brand";
 export type * from "./cart";
 export type * from "./search";
 export type * from "./content";
+export type * from "./review";
+export type * from "./delivery";

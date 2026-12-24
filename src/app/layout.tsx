@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { SiteFooter } from "@/components/layout";
 import { SiteHeader } from "@/components/navigation";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
+          <SiteFooter />
         </MotionProvider>
       </body>
     </html>

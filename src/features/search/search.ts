@@ -45,3 +45,15 @@ export function highlightParts(text: string, query: string) {
     .filter(Boolean)
     .map((part) => ({ text: part, match: words.includes(part.toLowerCase()) }));
 }
+
+/** Categories (or any named links) whose name matches every query word. */
+export function matchNamed<T extends { name: string }>(items: T[], query: string): T[] {
+  const words = normalizeQuery(query).split(" ").filter(Boolean);
+  if (!words.length) return [];
+  return items.filter((item) => {
+    const name = normalizeQuery(item.name);
+    // "phone" finds Smartphones, "tv" finds Televisions via the slug.
+    const slug = "slug" in item ? normalizeQuery(String((item as { slug: unknown }).slug)) : "";
+    return words.every((w) => name.includes(w) || slug.includes(w));
+  });
+}

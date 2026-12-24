@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Section, SectionHeader } from "@/components/layout";
+import { Breadcrumbs } from "@/components/navigation";
 import { ProductGrid } from "@/components/product";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -73,6 +74,14 @@ async function ProductResults({ searchParams }: { searchParams: Promise<Params> 
   return (
     <Section spacing="sm">
       <div className="flex flex-col gap-stack-md">
+        <Breadcrumbs
+          className="-mb-2"
+          items={
+            category || brand || query.search || query.badge
+              ? [{ label: "Products", href: "/products" }, { label: title }]
+              : [{ label: "Products" }]
+          }
+        />
         <SectionHeader titleAs="h1" titleSize="display-lg" title={title} description={description} />
 
         <div className="flex flex-col gap-4 border-y border-border py-4 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
