@@ -17,6 +17,7 @@ import {
 } from "@/features/product";
 import { ProductReviews } from "@/features/reviews/product-reviews";
 import { summarizeRating } from "@/features/reviews/review-logic";
+import { pageMetadata } from "@/lib/metadata";
 import { formatCount } from "@/lib/utils";
 import {
   getAllProductSlugs,
@@ -35,21 +36,20 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+/** Shorten to a word boundary for meta descriptions. */
+const clip = (text: string, max: number) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product not found" };
-  const image = product.images[0];
-  return {
+  return pageMetadata({
     title: product.name,
-    description: product.tagline,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
-      title: `${product.name} | ${siteConfig.name}`,
-      description: product.tagline,
-      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }],
-    },
-  };
+    description: clip(`${product.tagline} ${product.description}`, 200),
+    path: `/products/${product.slug}`,
+    image: product.images[0],
+  });
 }
 
 /** Product structured data. Demo ratings are left out on purpose: they are not real reviews. */

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Section, SectionHeader } from "@/components/layout";
 import { WishlistView } from "./wishlist-view";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Wishlist",
-  robots: { index: false },
-};
+  description: "Products you saved on this device.",
+  path: "/wishlist",
+  noIndex: true,
+});
 
 export default function WishlistPage() {
   return (

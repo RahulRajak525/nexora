@@ -8,11 +8,13 @@ import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { getBrands, getCategories, getProducts, toSummary } from "@/services/catalog";
 import type { ProductBadge, ProductQuery, ProductSort } from "@/types";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products",
   description: "Browse every NEXORA product by category, brand and price.",
-};
+  path: "/products",
+});
 
 const SORTS: { value: ProductSort; label: string }[] = [
   { value: "featured", label: "Featured" },
@@ -139,7 +141,12 @@ async function ProductResults({ searchParams }: { searchParams: Promise<Params> 
             </Button>
           </div>
         ) : (
-          <ProductGrid products={items.map(toSummary)} categoryNames={categoryNames} priorityCount={4} />
+          <>
+            <h2 className="sr-only">
+              {total} {total === 1 ? "product" : "products"}
+            </h2>
+            <ProductGrid products={items.map(toSummary)} categoryNames={categoryNames} priorityCount={4} />
+          </>
         )}
       </div>
     </Section>

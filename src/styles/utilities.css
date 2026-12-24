@@ -139,3 +139,9 @@
   width: min(100cqw, 100cqh);
   height: min(100cqw, 100cqh);
 }
+
+/* Looping decoration inside <Ambient> stops while it is off screen. */
+[data-ambient="paused"],
+[data-ambient="paused"] * {
+  animation-play-state: paused !important;
+}

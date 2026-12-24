@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Section, SectionHeader } from "@/components/layout";
 import { CategoryCard } from "@/components/product";
 import { getCategories, getProductCounts } from "@/services/catalog";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Categories",
   description: "Shop NEXORA by category: smartphones, laptops, headphones, televisions and more.",
-};
+  path: "/categories",
+});
 
 export default async function CategoriesPage() {
   const [categories, counts] = await Promise.all([getCategories(), getProductCounts()]);

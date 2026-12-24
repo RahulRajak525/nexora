@@ -16,7 +16,8 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   as?: "section" | "div" | "article" | "aside" | "header" | "footer";
   /**
    * Sets data-tone, which redefines every semantic token inside.
-   * Children need no tone-specific classes.
+   * Children need no tone-specific classes. "dark" also sets
+   * data-header-tone, so the header re-themes while over it.
    */
   tone?: SectionTone;
   spacing?: SectionSpacing;
@@ -36,7 +37,13 @@ export function Section({
   ...rest
 }: SectionProps) {
   return (
-    <Tag {...rest} data-tone={tone} className={cn("relative", spacing[space], className)}>
+    <Tag
+      // Dark sections also tell the floating header to switch to its dark theme.
+      data-header-tone={tone === "dark" ? "dark" : undefined}
+      {...rest}
+      data-tone={tone}
+      className={cn("relative", spacing[space], className)}
+    >
       {container ? (
         <Container size={container} className={containerClassName}>
           {children}

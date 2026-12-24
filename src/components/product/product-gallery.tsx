@@ -54,6 +54,7 @@ export function ProductGallery({ images, index, onIndexChange, productName, clas
   const [viewerOpen, setViewerOpen] = useState(false);
   const lens = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
+  const pressAt = useRef<{ x: number; y: number } | null>(null);
   const count = images.length;
   const image = images[index] ?? images[0];
   const multiple = count > 1;
@@ -110,8 +111,9 @@ export function ProductGallery({ images, index, onIndexChange, productName, clas
               aria-label={`Open full-screen view of image ${index + 1} of ${count}: ${image.alt}`}
               aria-haspopup="dialog"
               className="absolute inset-0 cursor-zoom-in"
-              onPointerDown={() => {
+              onPointerDown={(e) => {
                 dragged.current = false;
+                pressAt.current = { x: e.clientX, y: e.clientY };
               }}
               onPointerEnter={(e) => {
                 if (e.pointerType !== "mouse") return;
@@ -120,8 +122,11 @@ export function ProductGallery({ images, index, onIndexChange, productName, clas
               }}
               onPointerMove={(e) => e.pointerType === "mouse" && followPointer(e, lens.current)}
               onPointerLeave={() => setMagnify(false)}
-              onClick={() => {
-                if (dragged.current) return;
+              onClick={(e) => {
+                // A drag or swipe that ends on the image is not a click.
+                const start = pressAt.current;
+                const moved = start ? Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8 : false;
+                if (dragged.current || moved) return;
                 setMagnify(false);
                 setViewerOpen(true);
               }}

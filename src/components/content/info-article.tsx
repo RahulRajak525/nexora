@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section } from "@/components/layout";
+import { Breadcrumbs } from "@/components/navigation/breadcrumbs";
 import { Button, Heading, Text } from "@/components/ui";
 import { siteConfig } from "@/config/site";
 import type { InfoPage } from "@/types";
@@ -11,13 +12,12 @@ export function InfoArticle({ page, related }: { page: InfoPage; related: InfoPa
     <Section spacing="sm">
       <div className="grid gap-stack-lg lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
         <article className="flex max-w-prose flex-col gap-8">
-          <nav aria-label="Breadcrumb" className="text-small text-fg-muted">
-            <Link href={base} className="underline-grow hover:text-fg">
-              {page.section === "support" ? "Help centre" : "Policies"}
-            </Link>
-            <span aria-hidden> / </span>
-            <span className="text-fg">{page.title}</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: page.section === "support" ? "Help centre" : "Policies", href: base },
+              { label: page.title },
+            ]}
+          />
           <div className="flex flex-col gap-4">
             <Heading as="h1" size="display-md">
               {page.title}
@@ -44,7 +44,7 @@ export function InfoArticle({ page, related }: { page: InfoPage; related: InfoPa
             </Text>
           )}
         </article>
-        <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
           <nav aria-label="Related pages" className="flex flex-col gap-3">
             <p className="text-small font-semibold">{page.section === "support" ? "More help" : "Other policies"}</p>
             <ul className="flex flex-col gap-2">
@@ -64,7 +64,7 @@ export function InfoArticle({ page, related }: { page: InfoPage; related: InfoPa
           <Button variant="secondary" href={`mailto:${siteConfig.supportEmail}`} arrow="up-right">
             Email support
           </Button>
-        </aside>
+        </div>
       </div>
     </Section>
   );

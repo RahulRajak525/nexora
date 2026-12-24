@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout";
 import { SiteHeader } from "@/components/navigation";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
+import { defaultShareImage } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,12 +15,17 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  // Pages without their own card (e.g. 404) still share the brand card.
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
+    locale: siteConfig.locale.replace("-", "_"),
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [defaultShareImage],
   },
+  twitter: { card: "summary_large_image", images: [defaultShareImage.url] },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

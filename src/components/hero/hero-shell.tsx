@@ -12,6 +12,7 @@ import { gsap, useGSAP } from "@/lib/animation/gsap";
 import type { HeroContent, ProductSummary } from "@/types";
 import { HeroMotion } from "./hero-motion";
 import { HeroStage } from "./hero-stage";
+import { Ambient } from "@/components/motion/ambient";
 
 interface HeroShellProps {
   content: HeroContent;
@@ -205,9 +206,9 @@ export function HeroShell({ content, product }: HeroShellProps) {
             className="flex flex-col items-center gap-3 rounded-full px-3 py-2 text-caption text-fg-muted transition-colors hover:text-fg"
           >
             {content.scrollHint}
-            <span aria-hidden className="relative h-10 w-px overflow-hidden bg-fg/15">
+            <Ambient as="span" aria-hidden className="relative h-10 w-px overflow-hidden bg-fg/15">
               <span className="absolute inset-0 animate-scroll-cue bg-fg" />
-            </span>
+            </Ambient>
           </button>
         </div>
       </div>

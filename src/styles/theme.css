@@ -20,6 +20,7 @@
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-warning: var(--warning);

@@ -19,7 +19,7 @@ const variants: Record<BadgeVariant, string> = {
   success: "bg-success/12 text-success",
   warning: "bg-warning/14 text-warning",
   danger: "bg-danger/12 text-danger",
-  signal: "bg-signal/12 text-signal",
+  signal: "bg-signal/12 text-signal-text",
   /* Signature fill. Use for "limited" and launch moments only. */
   spectrum: "bg-spectrum text-porcelain-0",
 };

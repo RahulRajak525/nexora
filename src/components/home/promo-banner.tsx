@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Section } from "@/components/layout";
+import { Ambient } from "@/components/motion/ambient";
 import { ScrollScene } from "@/components/motion/scroll-scene";
 import { Badge, Button, Price } from "@/components/ui";
 import { cutoutImage } from "@/data/mock";
@@ -22,7 +23,7 @@ export async function PromoBanner() {
   return (
     <Section aria-labelledby="promo-title" spacing="md">
       <ScrollScene>
-        <div data-tone="dark" className="edge-light relative isolate overflow-hidden rounded-2xl">
+        <Ambient data-tone="dark" className="edge-light relative isolate overflow-hidden rounded-2xl">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_78%_30%,#172259_0%,#0e1014_62%)]" />
             <div className="absolute top-[30%] -left-24 size-[28rem] rounded-full bg-ion-500/30 blur-3xl motion-safe:animate-drift" />
@@ -94,7 +95,7 @@ export async function PromoBanner() {
               )}
             </div>
           </div>
-        </div>
+        </Ambient>
       </ScrollScene>
     </Section>
   );

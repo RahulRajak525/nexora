@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Section, SectionHeader } from "@/components/layout";
 import { Button, Heading, Text } from "@/components/ui";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us",
   description: `Who we are and how ${siteConfig.name} chooses the technology it sells.`,
-};
+  path: "/about",
+});
 
 const principles = [
   {

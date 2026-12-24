@@ -14,6 +14,8 @@ npm run lint
 
 The design system reference lives at `/design-system` (not indexed).
 
+Before deploying, set `NEXT_PUBLIC_SITE_URL` (see `.env.example`). Canonical URLs, Open Graph images, structured data, `sitemap.xml` and `robots.txt` are built from it.
+
 ## Folder structure
 
 ```
@@ -128,6 +130,14 @@ Bag and wishlist persist in localStorage (`nexora:cart:v2`, `nexora:wishlist:v2`
 | Motion | `lib/animation/tokens.ts` and `--ease-*` in theme.css | Shared by GSAP, Framer and CSS |
 
 The blue-to-violet spectrum is the brand signature. Use it only for the `edge-light` rim on dark media and for limited-edition badges.
+
+## Production quality
+
+- **SEO:** every page sets its title, description, canonical URL and a full Open Graph and Twitter card through `pageMetadata()` in `src/lib/metadata.ts`. Product pages share their own render; other pages share `public/og/nexora.jpg`. `app/sitemap.ts` and `app/robots.ts` read the same services as the pages. Structured data: Organization and site search (home), Product (product pages, without demo ratings), BreadcrumbList (every breadcrumb trail). Filtered listings (`/products?category=`) are not in the sitemap and share the `/products` canonical.
+- **Accessibility:** axe-core (WCAG 2.1 AA plus best practice) reports no violations on any route at desktop and phone sizes. Light-theme text tokens (`--fg-subtle`, `--accent-text`, `--signal-text`, status colours) are tuned to 4.5:1 or better, including on tinted badge backgrounds. Skip link, visible focus rings, focus-trapped overlays that return focus, native radios for options, and labelled icon buttons throughout.
+- **Motion:** decorative loops sit inside `<Ambient>` (`components/motion/ambient.tsx`), which pauses them while off screen. The hero canvas and `SceneStage` stop rendering off screen, and the hero uses its rendered image instead of 3D under reduced motion, on data saver, on low-memory or low-core devices, and without hardware WebGL. Reduced motion removes every looping animation and keeps all content visible.
+- **Performance:** three.js loads only on the homepage, after the page is interactive (about 236 KB compressed). Other pages ship about 300 KB of compressed JavaScript. Cumulative layout shift measures 0 on the home, listing and product pages. Images go through `next/image` with explicit sizes and blur placeholders; fonts are self-hosted by `next/font` with `display: swap`.
+- **Dark sections:** `<Section tone="dark">` also sets `data-header-tone="dark"`, so the floating header re-themes over any dark section automatically.
 
 ## Phase 2 path
 

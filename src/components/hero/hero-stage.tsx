@@ -119,8 +119,10 @@ export function HeroStage({ motion, labels, product, reducedMotion }: HeroStageP
 
   // Choose 3D or the rendered image, then load three.js when the browser is idle.
   useEffect(() => {
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const next: Mode = saveData || !hasHardwareWebGL() ? "image" : "3d";
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    // Low-end devices get the rendered image: the 3D scene is a flourish, not content.
+    const lowEnd = (nav.deviceMemory !== undefined && nav.deviceMemory < 4) || (nav.hardwareConcurrency ?? 8) < 4;
+    const next: Mode = nav.connection?.saveData || lowEnd || !hasHardwareWebGL() ? "image" : "3d";
     const start = () => setMode(next);
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(start, { timeout: 1200 });
@@ -163,6 +165,8 @@ export function HeroStage({ motion, labels, product, reducedMotion }: HeroStageP
     <div
       ref={stage}
       data-ready={ready || undefined}
+      // Offscreen: the floating labels and rings pause with the canvas.
+      data-ambient={visible ? undefined : "paused"}
       className={cn("group/stage relative h-full w-full touch-pan-y select-none", mode === "3d" && "cursor-grab active:cursor-grabbing")}
       onPointerDown={(e) => {
         if (mode !== "3d" || (e.target as Element).closest("a, button")) return;

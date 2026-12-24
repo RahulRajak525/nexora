@@ -22,12 +22,14 @@ export interface SceneStageProps {
 /**
  * Gatekeeper for every 3D experience:
  * - mounts the Canvas only once the stage nears the viewport
- * - renders on demand (no animation loop) for reduced motion
+ * - renders on demand (no animation loop) for reduced motion, and not at all off screen
  * - keeps the fallback underneath so there is never an empty box
  */
 export function SceneStage({ children, fallback, className, label }: SceneStageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "200px 0px" });
+  // Mounted once, then the render loop runs only while the stage is on screen.
+  const onScreen = useInView(ref, { margin: "100px 0px" });
   const reducedMotion = useMediaQuery(mediaQuery.reducedMotion);
 
   return (
@@ -35,7 +37,7 @@ export function SceneStage({ children, fallback, className, label }: SceneStageP
       {fallback && <div className="absolute inset-0">{fallback}</div>}
       {inView && (
         <div className="absolute inset-0 animate-fade-in">
-          <SceneCanvas frameloop={reducedMotion ? "demand" : "always"}>{children}</SceneCanvas>
+          <SceneCanvas frameloop={!onScreen ? "never" : reducedMotion ? "demand" : "always"}>{children}</SceneCanvas>
         </div>
       )}
     </div>

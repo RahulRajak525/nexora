@@ -19,6 +19,7 @@
   /* Steel: neutral mids for secondary text and lines */
   --nx-steel-400: #a2a8b5;
   --nx-steel-500: #646b7a;
+  --nx-steel-550: #585f6d;
   --nx-steel-600: #4d5361;
 
   /* Graphite / carbon: charcoal family for dark tones and ink */
@@ -39,6 +40,7 @@
   --nx-flux-400: #a07bff;
   --nx-flux-500: #7c4dff;
   --nx-flux-600: #6334e6;
+  --nx-flux-700: #5527d8;
 
   /* Status */
   --nx-mint-500: #17a36b;
@@ -48,6 +50,10 @@
   --nx-mint-600: #0b7a4f;
   --nx-amber-600: #9a5b00;
   --nx-red-600: #c62a2f;
+  /* Text-strength status colours: 4.5:1 or better on light, muted and tinted badge surfaces. */
+  --nx-mint-700: #09693f;
+  --nx-amber-700: #7f4b00;
+  --nx-red-700: #a82227;
 
   /* Layout */
   --header-h: 4.5rem;
@@ -73,19 +79,22 @@
   --surface-sunken: var(--nx-porcelain-200);
   --fg: var(--nx-carbon-900);
   --fg-muted: var(--nx-steel-600);
-  --fg-subtle: var(--nx-steel-500);
+  /* steel-500 fell under 4.5:1 on muted surfaces. */
+  --fg-subtle: var(--nx-steel-550);
   --border: rgb(21 23 28 / 0.09);
   --border-strong: rgb(21 23 28 / 0.18);
   --accent: var(--nx-ion-500);
   --accent-hover: var(--nx-ion-600);
   --accent-fg: var(--nx-porcelain-0);
-  --accent-text: var(--nx-ion-500);
+  /* Ion 500 stays the fill colour; text uses 600 to pass 4.5:1 on tinted backgrounds. */
+  --accent-text: var(--nx-ion-600);
   --accent-soft: rgb(59 85 255 / 0.09);
   --signal: var(--nx-flux-500);
+  --signal-text: var(--nx-flux-700);
   --ring: var(--nx-ion-500);
-  --success: var(--nx-mint-600);
-  --warning: var(--nx-amber-600);
-  --danger: var(--nx-red-600);
+  --success: var(--nx-mint-700);
+  --warning: var(--nx-amber-700);
+  --danger: var(--nx-red-700);
   --shadow-ink: 21 23 28;
   color-scheme: light;
 }
@@ -116,6 +125,7 @@ html:has(main > [data-header-tone="dark"]:first-child) [data-site-header]:not([d
   --accent-text: var(--nx-ion-300);
   --accent-soft: rgb(95 120 255 / 0.14);
   --signal: var(--nx-flux-400);
+  --signal-text: var(--nx-flux-300);
   --ring: var(--nx-ion-300);
   --success: #3ccf91;
   --warning: #f0b453;

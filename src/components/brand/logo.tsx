@@ -33,7 +33,7 @@ export function Logo({ className, href = "/" }: LogoProps) {
 
   if (!href) return mark;
   return (
-    <Link href={href} aria-label={`${siteConfig.name} home`} className="inline-flex rounded-sm">
+    <Link href={href} aria-label={`${siteConfig.name} home`} className="inline-flex min-h-11 items-center rounded-sm">
       {mark}
     </Link>
   );

@@ -3,11 +3,13 @@ import Link from "next/link";
 import { Section, SectionHeader } from "@/components/layout";
 import { AnimatedArrow } from "@/components/ui";
 import { getBrands, getProductCounts } from "@/services/catalog";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Brands",
   description: "The brands NEXORA works with, from our own line to specialist makers.",
-};
+  path: "/brands",
+});
 
 export default async function BrandsPage() {
   const [brands, counts] = await Promise.all([getBrands(), getProductCounts()]);

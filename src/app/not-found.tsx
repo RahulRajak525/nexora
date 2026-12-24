@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { Section } from "@/components/layout";
 import { Button, Heading, Text } from "@/components/ui";
+
+/** Next.js adds noindex to 404 responses itself. */
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
