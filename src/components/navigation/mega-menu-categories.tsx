@@ -25,7 +25,7 @@ export function MegaMenuCategories({ menu, categories, onNavigate }: Props) {
               onClick={onNavigate}
               className="group/item flex h-full flex-col gap-4 rounded-lg p-4 transition-colors duration-(--duration-fast) hover:bg-fg/[0.045] focus-visible:bg-fg/[0.045]"
             >
-              <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent-text transition-[background-color,color,transform] duration-(--duration-base) ease-(--ease-out-expo) group-hover/item:scale-105 group-hover/item:bg-accent group-hover/item:text-accent-fg">
+              <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent-text transition-[background-color,color,transform,translate,scale,rotate] duration-(--duration-base) ease-(--ease-out-expo) group-hover/item:scale-105 group-hover/item:bg-accent group-hover/item:text-accent-fg">
                 <Icon name={c.icon} className="size-5" />
               </span>
               <span className="flex flex-col gap-0.5">

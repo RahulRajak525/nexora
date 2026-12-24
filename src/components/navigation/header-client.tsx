@@ -10,6 +10,7 @@ import { CartDrawer } from "@/features/cart/cart-drawer";
 import { useCartCount } from "@/features/cart/use-cart";
 import { SearchOverlay } from "@/features/search/search-overlay";
 import { useWishlistCount } from "@/features/wishlist/use-wishlist";
+import { useOverDark } from "@/hooks/use-over-dark";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { duration } from "@/lib/animation/tokens";
 import { useStore } from "@/lib/store/use-store";
@@ -26,16 +27,19 @@ const isTypingTarget = (el: EventTarget | null) =>
 
 export function HeaderClient({ data }: { data: HeaderData }) {
   const scrolled = useScrolled(24);
+  const { overDark, remeasure } = useOverDark();
   const [openMenu, setOpenMenu] = useState<MegaMenu["kind"] | null>(null);
   const overlay = useStore(uiStore, (s) => s.overlay);
   const announcement = useStore(uiStore, (s) => s.announcement);
   const cartCount = useCartCount();
   const wishlistCount = useWishlistCount();
 
-  const closeAll = useCallback(() => {
+  const onRouteChange = useCallback(() => {
     setOpenMenu(null);
     uiActions.close();
-  }, []);
+    // The new page may start on a dark or light section.
+    requestAnimationFrame(remeasure);
+  }, [remeasure]);
 
   // "/" or Ctrl/Cmd+K opens search from anywhere.
   useEffect(() => {
@@ -68,7 +72,12 @@ export function HeaderClient({ data }: { data: HeaderData }) {
 
   return (
     <>
-      <header data-site-header data-tone="light" className="fixed inset-x-0 top-0 z-50">
+      {/* Tone follows the section underneath: dark glass over dark heroes. */}
+      <header
+        data-site-header
+        data-tone={overDark === null ? undefined : overDark ? "dark" : "light"}
+        className="fixed inset-x-0 top-0 z-50 bg-transparent"
+      >
         <AnimatePresence>
           {openMenu && (
             <motion.div
@@ -163,7 +172,7 @@ export function HeaderClient({ data }: { data: HeaderData }) {
       />
       <CartDrawer />
       <MobileNav data={data} />
-      <RouteChangeListener onChange={closeAll} />
+      <RouteChangeListener onChange={onRouteChange} />
 
       <p role="status" aria-live="polite" className="sr-only">
         {announcement}

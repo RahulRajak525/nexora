@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Section, SectionHeader } from "@/components/layout";
-import { ProductTile } from "@/components/product/product-tile";
+import { ProductGrid } from "@/components/product";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
-import { getBrands, getCategories, getProducts } from "@/services/catalog";
+import { getBrands, getCategories, getProducts, toSummary } from "@/services/catalog";
 import type { ProductBadge, ProductQuery, ProductSort } from "@/types";
 
 export const metadata: Metadata = {
@@ -68,7 +68,7 @@ async function ProductResults({ searchParams }: { searchParams: Promise<Params> 
       (sort === "newest" ? "New arrivals" : "All products"));
   const description =
     category?.description ?? brand?.description ?? `${total} ${total === 1 ? "product" : "products"}`;
-  const categoryName = (id: string) => categories.find((c) => c.id === id)?.name;
+  const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 
   return (
     <Section spacing="sm">
@@ -76,7 +76,10 @@ async function ProductResults({ searchParams }: { searchParams: Promise<Params> 
         <SectionHeader titleAs="h1" titleSize="display-lg" title={title} description={description} />
 
         <div className="flex flex-col gap-4 border-y border-border py-4 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
-          <nav aria-label="Categories" className="-mx-gutter min-w-0 overflow-x-auto px-gutter scrollbar-none xl:mx-0 xl:px-0">
+          <nav
+            aria-label="Categories"
+            className="-mx-gutter min-w-0 overflow-x-auto px-gutter scrollbar-none [mask-image:linear-gradient(to_right,black_88%,transparent)] xl:mx-0 xl:px-0"
+          >
             <ul className="flex gap-2">
               <li>
                 <Link
@@ -127,13 +130,7 @@ async function ProductResults({ searchParams }: { searchParams: Promise<Params> 
             </Button>
           </div>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {items.map((p, i) => (
-              <li key={p.id}>
-                <ProductTile product={p} eyebrow={categoryName(p.categoryId)} priority={i < 4} />
-              </li>
-            ))}
-          </ul>
+          <ProductGrid products={items.map(toSummary)} categoryNames={categoryNames} priorityCount={4} />
         )}
       </div>
     </Section>
@@ -148,7 +145,7 @@ function ResultsFallback() {
         <div className="h-16 animate-pulse rounded-md bg-fg/[0.04]" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-fg/[0.05]" />
+            <div key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-fg/[0.05]" />
           ))}
         </div>
       </div>

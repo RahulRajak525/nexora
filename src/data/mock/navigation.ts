@@ -55,7 +55,7 @@ export const navigation: SiteNavigation = {
     { label: "About us", href: "/about" },
   ],
   cta: { label: "Explore products", href: "/products" },
-  searchSuggestions: ["Noise cancelling", "Laptop", "Smartwatch", "Earbuds", "5K display"],
+  searchSuggestions: ["Noise cancelling", "OLED TV", "Smartwatch", "Gaming", "Soundbar"],
   footer: [
     {
       label: "Shop",

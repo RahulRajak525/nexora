@@ -1,0 +1,296 @@
+{
+  "aura-pro-headphones": [
+    {
+      "src": "/images/products/aura-pro-headphones-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAQCdASoQABAAAsBMJaQAAhSCmL/gAP75dOsmQXgQFTB5wJNHe09pFrg7/rzHPa34AEemCc5mzz6dZY9JnR5RCogdG/vruJ7Hy6TclfPa7a1Cx91g2zLbxwFHoqGDi+BytBiCFrfouQAA"
+    },
+    {
+      "src": "/images/products/aura-pro-headphones-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoQABAAAsBMJZwAD48QeHB48l+wIAAA/vlzWAE4zmtycZcFIhjNbt8eWuk96QjRrvUr++VMw5wIU42dcZfp5HO+i9rvdrxZBBf/KGl0KAA="
+    }
+  ],
+  "aura-studio": [
+    {
+      "src": "/images/products/aura-studio-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQABAAAsBMJaQAAudU2qPEAAD++WnIqopMjq8EymO4Zw5MmH3rdR/I+QAAAA=="
+    },
+    {
+      "src": "/images/products/aura-studio-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQABAAAsBMJaQAAuddT9OesAAA/vlp6+Tu6OjhmZwSBFhTT+7bEv6MwAA="
+    }
+  ],
+  "aurelle-stage-soundbar": [
+    {
+      "src": "/images/products/aurelle-stage-soundbar-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQABAAAsBMJaQAAuacJXgAAP75a/WorzzujfQukrtht5ZUfygYnqxJEiSSb1gZX7wgAA=="
+    },
+    {
+      "src": "/images/products/aurelle-stage-soundbar-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQABAAAsBMJaQAAucJg6oAAP75a55SzJ16r3OFuBqLI/r+NdUd1k6k5njkS4BQxaJixSMGu/ielAgA"
+    }
+  ],
+  "drift-earbuds": [
+    {
+      "src": "/images/products/drift-earbuds-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQABAAAsBMJaQAAudGOaCR0AD++WsdS6K2qdXbOSpEDXGJ8hOLnhAA"
+    },
+    {
+      "src": "/images/products/drift-earbuds-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQABAAAsBMJaQAAudF0mOUAAD++WsfV0+g51jf9dtWAAfXpYktv2Oc3xXYZSpQIAA="
+    }
+  ],
+  "halo-hub-display": [
+    {
+      "src": "/images/products/halo-hub-display-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQABAAAsBMJYwC7AERG78D6pysAP75bnEXh/mlpn3P2C5blyq0XARt5O+PdYXesKT7qXa/f6lBWTA/yv/X4EmNNQYfMNxAnAHIA+/Ry9SfxONcChgAAA=="
+    },
+    {
+      "src": "/images/products/halo-hub-display-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQABAAAsBMJZQAAudVgDwMxPgA/vlp8/mnmzIzi4peU/Fz5mWuODeP8x+O4Hy+Py+ByoZCsDNePwo7CwHaq7KFASmAAA=="
+    }
+  ],
+  "halo-mini": [
+    {
+      "src": "/images/products/halo-mini-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQABAAAsBMJZwAAudJ5pgAAP75bppveChcqWekT7nhujidD84hdeAA"
+    },
+    {
+      "src": "/images/products/halo-mini-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQABAAAsBMJZwAAuda6W4gAP75achVdzTQOPXNqWOFpheVAAA="
+    }
+  ],
+  "halo-smart-speaker": [
+    {
+      "src": "/images/products/halo-smart-speaker-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQABAAAsBMJaQAApK+A98AAP75dHNe8bMQnN9kqnb17XZd9HmFRAveda0CthHGF2seyTMv0KAAAA=="
+    },
+    {
+      "src": "/images/products/halo-smart-speaker-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQABAAAsBMJaQAD4cr5ii/4AD++XRQLWO7x6LpBkTX3Ad2QRakdDtJYHtxHkw/Y4sVZ8Qeue1DGjS79exftLm2JDAAAA=="
+    }
+  ],
+  "orbit-active": [
+    {
+      "src": "/images/products/orbit-active-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQABAAAsBMJQBdhxAAIYcNKvUAAP75dMVvw1GHhdu2VIa+Z/ZM1Dfzh1EAzzn/k3CzUCo+PjZm5r8Ju7FYiUuYCjFOr8uxPDRW+jUylMfhZenIXjb1gkieXjD9gEsmQkAAAA=="
+    },
+    {
+      "src": "/images/products/orbit-active-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQABAAAsBMJYwAD5AwNgnRu5gDcAD++W6OJH+2IpZSlNHyb6X+bES0CnawZHMDsiVQ736Bp/P779xnncFpHa0i86gKbb5mA0mtGWaYpbwgAA=="
+    }
+  ],
+  "orbit-watch": [
+    {
+      "src": "/images/products/orbit-watch-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQABAAAsBMJaQAD42Q/NbtEH0mAAD++XT1rlHP136IgnwyZ7q8XGQZcGk2U8q5nS1uby3FtPYG5qlst1zNZZ+v5bEzHCIvEmACgq3QcJvRcgAA"
+    },
+    {
+      "src": "/images/products/orbit-watch-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQABAAAsBMJaQAD4tQkfP5fneFkAAA/vlvAHS6fofZNVq8FDxhOQUdI6kpF4XqNXWNu8FMSEHhFgLi3NLeNbabEJDmHBCYuQAAAA=="
+    }
+  ],
+  "pulse-6a": [
+    {
+      "src": "/images/products/pulse-6a-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQABAAAsBMJQBOgCLwHzi0zQAA/vlz2C9T6ILLz2Vog3fLO9hQn55ep48NiTXHVshNY49aCVAU46W0OXTL62zT0h13Qh2kPrVs7SHZucRNrizni+j4KWgmAAA="
+    },
+    {
+      "src": "/images/products/pulse-6a-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQABAAAsBMJbACdAEXu3NsPGAA/vlz1C7EzXv9NFrO8iD1hltuTy14RlQCtMM7NON6kiVm0N1z6n7SW86kvAatiZu9bO5Ey+jYcyMvD3nIz/Z+lAAAAA=="
+    }
+  ],
+  "pulse-7-lite": [
+    {
+      "src": "/images/products/pulse-7-lite-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQABAAAsBMJYwC7ADp81HLyYAA/vl01+SId3SuKfmqNYJVeesRazUVv90ws/wQ7mLUQXIPiKGdLELm9MZXqrz7haHhkLaa63Y161cjkqne93OJE112A6LAAAA="
+    },
+    {
+      "src": "/images/products/pulse-7-lite-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQABAAAsBMJaQAAlxV6MmgAP75dIMZhgugXTfMsvxDXD1eK3vLIhATMLBGtlMLAAA="
+    }
+  ],
+  "pulse-7-smartphone": [
+    {
+      "src": "/images/products/pulse-7-smartphone-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQABAAAsBMJQBdgMXX5vp1FU1AAP75c9gvePVzd0r19u4SS58g6bI/XmIMKJZ0QU7uvVdv3etA7wC3tyvJPBP7zbwTOQDwQarZaHEaAUPMvhIrsB0vgAAA"
+    },
+    {
+      "src": "/images/products/pulse-7-smartphone-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQABAAAsBMJaQAAv+4+vwYAAD++W9fNdk4OBdz87V2NIJkmUvSjmr2P9Zs3qdudYhaqYhf7lLZwLXwhVCEMD+HkAA="
+    }
+  ],
+  "sentry-cam": [
+    {
+      "src": "/images/products/sentry-cam-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQABAAAsBMJaQAAudehEdLhwAA/vlp8pcHsSwTOze8nY892MV7WGIUtg2PQfQ3zR9+kfWTJfrwIAAA"
+    },
+    {
+      "src": "/images/products/sentry-cam-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQABAAAsBMJaQAAudUxfgAAP75afPN+PQV9/wjm3c9Pnvy+fuuH2j3cODQT6x/3hAAAA=="
+    }
+  ],
+  "vanta-controller": [
+    {
+      "src": "/images/products/vanta-controller-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQABAAAsBMJaQAD4qQbB4uh/9CAAD++WufRNs/8YDDuYGKzwc73CCbz7gX5ayW9PVErnZIJUvA9srH6UsP4kal80MWRQ+7KNnQoAAA"
+    },
+    {
+      "src": "/images/products/vanta-controller-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQABAAAsBMJaQAAudcucAAAP75a+ukXOF3Bq18E6dE5qXn93jzeiSnXG/3FdQNyEUCQQKjDWjtfzOawTJascqlAgA="
+    }
+  ],
+  "vanta-glide-mouse": [
+    {
+      "src": "/images/products/vanta-glide-mouse-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQABAAAsBMJaQAAudf+4ChqZAA/vlrZUGywzUWzoGGWeMVdE0dBzGHC2GJ8sON4Hk9HLSJEaEF6PDG21VmkJTBdgQAAA=="
+    },
+    {
+      "src": "/images/products/vanta-glide-mouse-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQABAAAsBMJaQAAudcP0Kc9AAA/vlrRufTnxEWXDCQ0BZPiASdmrzxGYc1jIGm09VvbiqSC8cgieKClAgAAA=="
+    }
+  ],
+  "vanta-pro-headset": [
+    {
+      "src": "/images/products/vanta-pro-headset-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQABAAAsBMJZwAD4ovslaG/GwAAP75dN72lZKg3k3/N7i8spqRtX78x8f8UaZeXzL0zd+VEgLY3ujf86lRryJiYfx747pr/Pupkvcv8Cp+7cAK3uL+fMdLRcgAAA=="
+    },
+    {
+      "src": "/images/products/vanta-pro-headset-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQABAAAsBMJZwAAtz/WrR1bAAA/vl0rKmWcCShdIzUKSNSr38BToE+w194iqQ97COv3vTnm0GOoSR9jPBaKdZvv+a8rMpdq6FAAA=="
+    }
+  ],
+  "vector-14-laptop": [
+    {
+      "src": "/images/products/vector-14-laptop-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQABAAAsBMJQBdgCHiEftSUlIAAP75biZ0ez5R8e77YC3IptlSIX3ly/vG/rSctiNnsPuNRT7TOkutTwQr1rIByB0DeIEQNBdLX+cxIjGAAA=="
+    },
+    {
+      "src": "/images/products/vector-14-laptop-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQABAAAsBMJYwAAudcQ/qBsAAA/vlpifqbPtl5dqDkEGfQhYZGom+ohwnMMfKoxOsUT95YDB9kaAh/4gbXoTrErjMkfU1cojGX6eMAAAA="
+    }
+  ],
+  "vector-16-pro": [
+    {
+      "src": "/images/products/vector-16-pro-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQABAAAsBMJZQAD48QeGVEJwnY8LwA/vluiomNwiKpvyMN1v7mWE1x+fNL5KjMTHIqCXdLNZK84ZOl6o+rxnj7BEntm1ewTykcfRaVvGh/ifB93gAAAA=="
+    },
+    {
+      "src": "/images/products/vector-16-pro-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQABAAAsBMJZQAAudcQ5z2ikAA/vlpifqbPgOI8UGyn7/P4umnFGX7yWY90TgFYEL8Q/sY0UPdoNzIiP7K3t9qoX5trudj9wkWgGv+08BIAA=="
+    }
+  ],
+  "vector-air-13": [
+    {
+      "src": "/images/products/vector-air-13-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQABAAAsBMJQBdj+ADA0Hbf7JESSgA/vluJnR7QBV9xDiP+FElQKzrybz3wonIgr9P2mqqN0sXtPDm0zLT8reCzf86z3ft8T590PIUBO8JgAAA"
+    },
+    {
+      "src": "/images/products/vector-air-13-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQABAAAsBMJYwAAudcQ/qBEAD++WmJ+VcPnTxUg2F/nOcEyLX8ldBql2+8h+OA4LuMfavJy5TE/jAeKYDG2AJQrxhPaXV4egAAAA=="
+    }
+  ],
+  "vista-oled-65": [
+    {
+      "src": "/images/products/vista-oled-65-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQABAAAsBMJQBOgCHUrw21mQAA/vjf7mXP4YNZ/mvjf8cWfws+2ZauiHO+I/TUs0vVf3wPNDpR9+7600byzEQyBcwOdr8TiBY8bbEygJJ7bD49zgM/MAmMGIAAAA=="
+    },
+    {
+      "src": "/images/products/vista-oled-65-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQABAAAsBMJZwAAujcX65Q/uAA/vlunGWymLYau+e1N8qzVwjezqsbyS4fuVytbBvw8EHRcIImXcjsdkF1vgD1HAA="
+    }
+  ],
+  "vista-qled-55": [
+    {
+      "src": "/images/products/vista-qled-55-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQABAAAsBMJYwAAujNPninrQAA/vl84aTQpMkN+4S/3yNJfzy3GWnHkoPvcVM4UoDlZbZfK2CHGMpBIvRZkPShR0GXh6HjywAAAA=="
+    },
+    {
+      "src": "/images/products/vista-qled-55-2.webp",
+      "width": 1200,
+      "height": 1200,
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQABAAAsBMJZwAAudVXm53gAD++W0MmHff54Gr9mvPvS/l9bfyCbMsqibWIlkmJQ/m//UAOg4AAA=="
+    }
+  ]
+}

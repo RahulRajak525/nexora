@@ -49,7 +49,7 @@ export type IconButtonProps = IconButtonBaseProps &
 const classesFor = (variant: IconButtonVariant, size: IconButtonSize, pressed?: boolean, className?: string) =>
   cn(
     "relative inline-flex shrink-0 items-center justify-center rounded-full",
-    "transition-[background-color,color,border-color,box-shadow,transform] duration-(--duration-base) ease-(--ease-out-quart)",
+    "transition-[background-color,color,border-color,box-shadow,transform,translate,scale,rotate] duration-(--duration-base) ease-(--ease-out-quart)",
     "active:scale-[0.92] disabled:pointer-events-none disabled:opacity-45 motion-reduce:transform-none",
     variants[variant],
     sizes[size],

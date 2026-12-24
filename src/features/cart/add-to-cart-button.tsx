@@ -18,6 +18,8 @@ export interface AddToCartButtonProps {
   fullWidth?: boolean;
   /** Open the bag drawer after adding. */
   openCartOnAdd?: boolean;
+  /** Short labels ("Add", "Added") for product cards. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -34,6 +36,7 @@ export function AddToCartButton({
   size = "md",
   fullWidth,
   openCartOnAdd,
+  compact,
   className,
 }: AddToCartButtonProps) {
   const [added, setAdded] = useState(false);
@@ -42,10 +45,23 @@ export function AddToCartButton({
   const label = soldOut
     ? "Sold out"
     : added
-      ? "Added to bag"
+      ? compact
+        ? "Added"
+        : "Added to bag"
       : stock.status === "preorder"
         ? "Pre-order"
-        : "Add to bag";
+        : compact
+          ? "Add"
+          : "Add to bag";
+
+  // Card buttons say only "Add"; screen readers still hear which product.
+  const compactName = soldOut
+    ? `${product.name} is sold out`
+    : added
+      ? `${product.name} added to bag`
+      : stock.status === "preorder"
+        ? `Pre-order ${product.name}`
+        : `Add ${product.name} to bag`;
 
   useEffect(() => {
     if (!added) return;
@@ -78,6 +94,7 @@ export function AddToCartButton({
       fullWidth={fullWidth}
       disabled={soldOut}
       onClick={add}
+      aria-label={compact ? compactName : undefined}
       className={cn(added && "bg-success text-porcelain-0 hover:bg-success", className)}
       leadingIcon={
         <AnimatePresence mode="wait" initial={false}>

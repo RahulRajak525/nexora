@@ -27,7 +27,7 @@ export type ButtonShape = "rounded" | "pill";
 
 const base =
   "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-sans font-medium select-none " +
-  "transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-(--duration-base) ease-(--ease-out-quart) " +
+  "transition-[background-color,color,border-color,box-shadow,transform,translate,scale,rotate,opacity] duration-(--duration-base) ease-(--ease-out-quart) " +
   "disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-45 " +
   "data-loading:pointer-events-none data-loading:cursor-progress motion-reduce:transform-none";
 

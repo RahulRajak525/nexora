@@ -29,10 +29,11 @@ export function toSummary(p: Product): ProductSummary {
     categoryId: p.categoryId,
     price: p.price,
     compareAtPrice: p.compareAtPrice,
-    images: p.images.slice(0, 1),
+    images: p.images.slice(0, 2),
     badges: p.badges,
     rating: p.rating,
     stock: p.stock,
+    swatches: p.variants.flatMap((v) => v.options.map((o) => o.swatch)).filter((c): c is string => !!c),
   };
 }
 
@@ -61,6 +62,22 @@ export async function getFeaturedProducts(limit = 4) {
   cacheTag(catalogTags.products);
   const { items } = await repository.listProducts({ featured: true, limit });
   return items;
+}
+
+/** Most recently released products. */
+export async function getNewArrivals(limit = 4) {
+  "use cache";
+  cacheTag(catalogTags.products);
+  const { items } = await repository.listProducts({ sort: "newest", limit });
+  return items.map(toSummary);
+}
+
+/** Category id to display name, for card context lines. */
+export async function getCategoryNames() {
+  "use cache";
+  cacheTag(catalogTags.categories);
+  const categories = await repository.listCategories();
+  return Object.fromEntries(categories.map((c) => [c.id, c.name]));
 }
 
 export async function getAllProductSlugs() {

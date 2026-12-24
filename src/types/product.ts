@@ -13,6 +13,11 @@ export type ProductBadge = "new" | "bestseller" | "sale" | "limited" | "exclusiv
 export interface ProductRating {
   average: number;
   count: number;
+  /**
+   * "demo" marks sample ratings used in Phase 1. The UI labels them so
+   * nobody mistakes them for real customer reviews.
+   */
+  source: "demo" | "verified";
 }
 
 export interface ProductSpec {
@@ -82,7 +87,10 @@ export type ProductSummary = Pick<
   | "badges"
   | "rating"
   | "stock"
->;
+> & {
+  /** Colour swatches from the variants, for small dots on cards. */
+  swatches?: string[];
+};
 
 export type ProductSort = "featured" | "newest" | "price-asc" | "price-desc" | "rating";
 

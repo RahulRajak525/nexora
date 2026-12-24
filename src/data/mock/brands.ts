@@ -29,8 +29,16 @@ export const brands: Brand[] = [
     id: "brand_lumetric",
     slug: "lumetric",
     name: "Lumetric",
-    description: "Color-accurate displays and cameras for photographers and creators.",
+    description: "Colour-accurate televisions and home cameras with natural picture tuning.",
     country: "Germany",
     sortOrder: 4,
+  },
+  {
+    id: "brand_vanta",
+    slug: "vanta",
+    name: "Vanta",
+    description: "Low-latency controllers, headsets and mice for competitive play.",
+    country: "Sweden",
+    sortOrder: 5,
   },
 ];

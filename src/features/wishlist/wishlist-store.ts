@@ -11,7 +11,7 @@ const isWishlistState = (value: unknown): value is WishlistState =>
 
 export const wishlistStore = createStore<WishlistState>(
   { items: [] },
-  { persistKey: "nexora:wishlist:v1", validate: isWishlistState },
+  { persistKey: "nexora:wishlist:v2", validate: isWishlistState },
 );
 
 export const wishlistActions = {

@@ -96,7 +96,12 @@
   --surface-sunken: var(--nx-porcelain-300);
 }
 
-[data-tone="dark"] {
+/*
+ * The second selector themes the header dark on first paint when the page
+ * opens on a dark hero, before the header script measures what is under it.
+ */
+[data-tone="dark"],
+html:has(main > [data-header-tone="dark"]:first-child) [data-site-header]:not([data-tone]) {
   --surface: var(--nx-carbon-900);
   --surface-raised: var(--nx-graphite-800);
   --surface-sunken: var(--nx-carbon-950);

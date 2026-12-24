@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import { ProductTile } from "@/components/product/product-tile";
+import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
 import { useWishlistItems } from "@/features/wishlist/use-wishlist";
 import { useMounted } from "@/hooks/use-mounted";
@@ -14,7 +14,7 @@ export function WishlistView() {
     return (
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-fg/[0.05]" />
+          <div key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-fg/[0.05]" />
         ))}
       </div>
     );
@@ -40,12 +40,6 @@ export function WishlistView() {
   }
 
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {items.map((p) => (
-        <li key={p.id}>
-          <ProductTile product={p} />
-        </li>
-      ))}
-    </ul>
+    <ProductGrid products={items} />
   );
 }

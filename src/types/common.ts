@@ -65,4 +65,6 @@ export type IconKey =
   | "grid"
   | "star"
   | "brand"
-  | "info";
+  | "info"
+  | "tv"
+  | "speaker";

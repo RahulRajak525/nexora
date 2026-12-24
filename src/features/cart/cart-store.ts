@@ -21,7 +21,7 @@ const isCartState = (value: unknown): value is CartState =>
 
 export const cartStore = createStore<CartState>(
   { lines: [] },
-  { persistKey: "nexora:cart:v1", validate: isCartState },
+  { persistKey: "nexora:cart:v2", validate: isCartState },
 );
 
 export const lineIdFor = (productId: string, variantId?: string) =>

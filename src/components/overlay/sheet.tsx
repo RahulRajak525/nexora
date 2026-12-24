@@ -85,7 +85,7 @@ export function Sheet({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-60" data-tone="light">
+        <div className="fixed inset-0 z-60 bg-transparent" data-tone="light">
           <motion.div
             aria-hidden
             className="absolute inset-0 bg-carbon-950/45 backdrop-blur-[3px]"

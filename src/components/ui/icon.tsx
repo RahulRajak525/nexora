@@ -17,9 +17,11 @@ import {
   ShoppingBag,
   Smartphone,
   Sparkles,
+  Speaker,
   Star,
   Tag,
   Truck,
+  Tv,
   User,
   Watch,
   type LucideIcon,
@@ -55,6 +57,8 @@ export const iconRegistry = {
   star: Star,
   brand: Award,
   info: Info,
+  tv: Tv,
+  speaker: Speaker,
 } satisfies Record<IconKey, LucideIcon>;
 
 export interface IconProps extends LucideProps {
